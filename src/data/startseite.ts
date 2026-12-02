@@ -13,8 +13,17 @@ interface Polaroid {
   drehung: number;
 }
 
+/** Notiz im Hero: kurzes Label, aufgeklappt Text und optional ein Link */
+interface HeroNotiz {
+  label: string;
+  text: string;
+  link?: { text: string; ziel: 'arbeiten' | 'ki' | 'ueberMich' | 'lebenslauf' | 'kontakt' };
+}
+
 interface StartseiteTexte {
   heroZeilen: string[];
+  /** Genau 4 Notizen um das Foto: links oben, links unten, rechts oben, rechts unten */
+  heroNotizen: [HeroNotiz, HeroNotiz, HeroNotiz, HeroNotiz];
   laufband: string[];
   intro: {
     titel: [string, string];
@@ -63,6 +72,28 @@ const verlauf = {
 export const startseite: Record<Sprache, StartseiteTexte> = {
   de: {
     heroZeilen: ['Product Designerin aus Leipzig', 'Fintech · Travel · Design Systems', 'baut mit KI'],
+    // PLATZHALTER: Inhalte aus bestehenden Texten der Seite, bis Hannah entscheidet
+    heroNotizen: [
+      {
+        label: 'Bankkauffrau',
+        text: 'Mein Weg ins Design begann am Bankschalter: Finanzen kenne ich aus Sicht der Kund:innen.',
+        link: { text: 'Mein Weg →', ziel: 'ueberMich' },
+      },
+      {
+        label: 'Geld · Reisen · Vertrauen',
+        text: 'Am liebsten gestalte ich dort, wo Dinge kompliziert sind und sich trotzdem einfach anfühlen sollen.',
+        link: { text: 'Meine Arbeiten →', ziel: 'arbeiten' },
+      },
+      {
+        label: 'baut mit KI',
+        text: 'Diese Website: entworfen von mir, gebaut zusammen mit Claude. KI findet Lücken, ich entscheide.',
+        link: { text: 'Mein KI-Workflow →', ziel: 'ki' },
+      },
+      {
+        label: 'Band & Bühne',
+        text: 'Außerhalb der Arbeit stehe ich mit meiner Band auf der Bühne, bin auf Reisen oder draußen.',
+      },
+    ],
     laufband: ['Case Studies', 'Product Design', 'User Research', 'Design Systems', 'KI-Workflow'],
     intro: {
       titel: ['Hi, ich', 'bin Hannah'],
@@ -146,6 +177,27 @@ export const startseite: Record<Sprache, StartseiteTexte> = {
   // ---------------------------------------------------------------------
   en: {
     heroZeilen: ['Product designer from Leipzig', 'Fintech · Travel · Design Systems', 'builds with AI'],
+    heroNotizen: [
+      {
+        label: 'Bank clerk',
+        text: 'My path into design started at the bank counter: I know finance from the customer’s point of view.',
+        link: { text: 'My path →', ziel: 'ueberMich' },
+      },
+      {
+        label: 'Money · Travel · Trust',
+        text: 'I like designing where things are complicated but should still feel simple.',
+        link: { text: 'My work →', ziel: 'arbeiten' },
+      },
+      {
+        label: 'builds with AI',
+        text: 'This website: designed by me, built together with Claude. AI finds the gaps, I decide.',
+        link: { text: 'My AI workflow →', ziel: 'ki' },
+      },
+      {
+        label: 'Band & stage',
+        text: 'Outside of work I’m on stage with my band, travelling or outdoors.',
+      },
+    ],
     laufband: ['Case Studies', 'Product Design', 'User Research', 'Design Systems', 'AI Workflow'],
     intro: {
       titel: ["Hi, I'm", 'Hannah'],

@@ -4,6 +4,7 @@
  * Foto austauschen: Datei src/assets/portrait.jpg ersetzen.
  */
 import Portrait from '../Portrait.astro';
+import HeroNotiz from './HeroNotiz.astro';
 import portraitFoto from '../../assets/portrait.jpg';
 import { startseite } from '../../data/startseite';
 import { site } from '../../data/site';
@@ -15,17 +16,58 @@ interface Props {
 
 const { sprache } = Astro.props;
 const t = ui[sprache];
+const notizen = startseite[sprache].heroNotizen;
+// Reihenfolge: links oben, links unten, rechts oben, rechts unten
+const positionen = ['links-oben', 'links-unten', 'rechts-oben', 'rechts-unten'] as const;
 ---
 
 <section class="hero" aria-labelledby="hero-titel">
   <h1 id="hero-titel" class="visually-hidden">{site.name}, {t.rolle}</h1>
+  <!-- Wachsmalstift-Filter für die Kreuze der Notizen: unruhige Kanten + wachsige Lücken -->
+  <svg class="filter-defs" aria-hidden="true" focusable="false">
+    <filter id="wachsmalstift" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="wellen"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="wellen" scale="7" result="verzogen"></feDisplacementMap>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="7" result="korn"></feTurbulence>
+      <feColorMatrix
+        in="korn"
+        type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.75"
+        result="kornmaske"></feColorMatrix>
+      <feComposite in="verzogen" in2="kornmaske" operator="in"></feComposite>
+    </filter>
+  </svg>
+
   <div class="hero-inner">
-    <Portrait bild={portraitFoto} alt={t.portraitAlt} platzhalterText={t.portraitPlatzhalter} />
+    <div class="buehne">
+      <Portrait bild={portraitFoto} alt={t.portraitAlt} platzhalterText={t.portraitPlatzhalter} />
+      <ul class="notizen" role="list">
+        {
+          notizen.map((n, i) => (
+            <li class:list={['notiz-platz', `notiz-platz--${positionen[i]}`]}>
+              <HeroNotiz sprache={sprache} seite={i < 2 ? 'links' : 'rechts'} {...n} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
     <ul class="zeilen" role="list">
       {startseite[sprache].heroZeilen.map((zeile) => <li>{zeile}</li>)}
     </ul>
   </div>
 </section>
+
+<script>
+  // Escape schließt eine offene Notiz und setzt den Fokus zurück auf sie
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const offen = document.querySelector<HTMLDetailsElement>('.hero details[open]');
+    if (offen) {
+      offen.open = false;
+      offen.querySelector('summary')?.focus();
+    }
+  });
+</script>
 
 <style>
   .hero {
@@ -43,6 +85,83 @@ const t = ui[sprache];
     display: grid;
     justify-items: center;
     padding: clamp(48px, 8vh, 90px) var(--gutter) clamp(40px, 7vh, 80px);
+  }
+
+  .filter-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .buehne {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+
+  /* --- Notizen: mobil als Raster unter dem Foto --- */
+  .notizen {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    gap: 22px 26px;
+  }
+
+  .notiz-platz {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Geöffnete Notiz nimmt mobil die ganze Breite */
+  .notiz-platz:has(details[open]) {
+    grid-column: 1 / -1;
+  }
+
+  /* --- Ab breiten Bildschirmen: links und rechts vom Foto --- */
+  @media (min-width: 70rem) {
+    /* Liste liegt deckungsgleich über dem Foto, die Notizen ragen seitlich heraus */
+    .notizen {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .notiz-platz {
+      position: absolute;
+      display: block;
+      pointer-events: auto;
+    }
+
+    .notiz-platz:has(details[open]) {
+      z-index: 5;
+    }
+
+    /* Links: am rechten Rand verankert, wächst beim Öffnen nach links */
+    .notiz-platz--links-oben {
+      right: calc(100% + 56px);
+      top: 16%;
+    }
+
+    .notiz-platz--links-unten {
+      right: calc(100% + 92px);
+      top: 60%;
+    }
+
+    /* Rechts: am linken Rand verankert, wächst nach rechts */
+    .notiz-platz--rechts-oben {
+      left: calc(100% + 84px);
+      top: 8%;
+    }
+
+    .notiz-platz--rechts-unten {
+      left: calc(100% + 48px);
+      top: 52%;
+    }
   }
 
   .zeilen {

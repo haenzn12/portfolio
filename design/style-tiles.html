@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Tiles – Portfolio Hannah Zobel</title>
+<!-- Nur für diese Exploration: Google Fonts. Auf der echten Website werden Fonts selbst gehostet (DSGVO). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Bowlby+One&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;600&family=Rock+Salt&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#e9e6e0;color:#161514;font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  /* Papierkorn über allem */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.11;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .intro{max-width:1200px;margin:0 auto;padding:48px 24px 8px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+  .intro h1{font:400 13px/1.4 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin:0}
+  .intro p{font:400 13px/1.5 "DM Mono",monospace;margin:6px 0 0;color:#5b5750;max-width:52ch}
+  .jump{display:flex;gap:8px;flex-wrap:wrap}
+  .jump a{font:500 13px "DM Mono",monospace;color:#161514;text-decoration:none;border:1px solid #161514;border-radius:99px;padding:8px 14px;background:#f6f3ec}
+  .jump a:hover,.jump a:focus-visible{background:#161514;color:#f6f3ec}
+  :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+  .tile{--bg:#fff;--ink:#000;--a1:#ccc;--a2:#aaa;--a3:#888;--a4:#666;
+    max-width:1200px;margin:32px auto;background:var(--bg);color:var(--ink);border-radius:6px;overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,.06),0 20px 50px -30px rgba(0,0,0,.35);scroll-margin-top:24px}
+  .tile-head{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:baseline;padding:28px 32px 20px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+  .tile-head .nr{font:500 12px/1 var(--label);letter-spacing:.12em;text-transform:uppercase}
+  .tile-head h2{margin:6px 0 0;font:var(--h2font);letter-spacing:var(--h2track,0)}
+  .tile-head .kw{font:400 13px/1.5 var(--label);max-width:46ch;opacity:.8}
+
+  /* Bühne = Hero-Ausschnitt */
+  .stage{position:relative;margin:28px 32px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;min-height:440px}
+  .stage-bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1.5px solid var(--ink);font:400 11px var(--label)}
+  .stage-bar i{width:9px;height:9px;border-radius:50%;border:1.2px solid var(--ink);display:inline-block}
+  .stage-bar span{margin-left:10px;opacity:.7}
+
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;padding:0 32px 32px}
+  .block h3{font:500 11px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;opacity:.75}
+  .col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-3{grid-column:span 3}.col-7{grid-column:span 7}.col-8{grid-column:span 8}
+  @media (max-width:900px){.col-3,.col-4,.col-5,.col-7,.col-8{grid-column:span 12}}
+
+  .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .sw{border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;font:400 11px/1.35 var(--label)}
+  .sw b{display:block;height:58px}
+  .sw span{display:block;padding:7px 9px;background:var(--bg)}
+
+  .spec .big{font:var(--h2font);font-size:46px;line-height:1;margin:0 0 6px;letter-spacing:var(--h2track,0)}
+  .spec .acc{font:var(--accfont);margin:4px 0 12px}
+  .spec p{font:var(--bodyfont);margin:0 0 10px;max-width:42ch}
+  .spec small{display:block;font:400 11px/1.5 var(--label);opacity:.7}
+
+  .comps{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{font:var(--btnfont);border:1.5px solid var(--ink);border-radius:99px;padding:11px 20px;background:var(--a1);color:var(--ink);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn.ghost{background:transparent}
+  .tag{font:400 12px var(--label);border:1.2px solid var(--ink);border-radius:99px;padding:5px 11px;background:var(--bg)}
+  .note{position:relative;font:500 11.5px/1 var(--label);background:var(--bg);border:1.2px solid var(--ink);padding:6px 9px 6px 10px;white-space:nowrap}
+  .note::before{content:"";position:absolute;left:-5px;top:-5px;width:8px;height:8px;background:var(--a3);border:1px solid var(--ink)}
+
+  .card{border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--bg);transition:transform .25s ease}
+  .card:hover{transform:rotate(-1deg) translateY(-3px)}
+  .card .img{height:120px;background:var(--card-img)}
+  .card .body{padding:14px 16px}
+  .card .meta{font:400 11px var(--label);opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+  .card h4{margin:6px 0 10px;font:var(--cardfont)}
+
+  .marquee{overflow:hidden;border-block:1.5px solid var(--ink);background:var(--mq-bg,var(--a1));white-space:nowrap}
+  .marquee .track{display:inline-flex;gap:0;animation:mq 26s linear infinite;padding:9px 0}
+  .marquee span{font:var(--mqfont);padding:0 14px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  .polaroid{background:#fbfaf6;padding:8px 8px 26px;border:1px solid rgba(0,0,0,.15);box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .polaroid:hover{transform:rotate(0deg) scale(1.03)!important}
+  .polaroid .ph{aspect-ratio:4/5;background:var(--photo)}
+  .polaroid figcaption{font:400 10px var(--label);text-align:center;margin-top:7px;opacity:.6}
+
+  @media (prefers-reduced-motion:reduce){
+    .marquee .track{animation:none}
+    .btn,.card,.polaroid{transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ============ A · ZINE / KOPIERER ============ */
+  .tile-a{--bg:#F3EEE3;--ink:#161514;--a1:#C8693A;--a2:#9DB3CF;--a3:#C8693A;--a4:#6B6660;
+    --label:"Space Mono",monospace;
+    --h2font:400 44px/1 "Anton",sans-serif;--h2track:.01em;
+    --accfont:400 26px/1.2 "Rock Salt",cursive;
+    --bodyfont:400 14px/1.6 "Space Mono",monospace;
+    --btnfont:700 13px "Space Mono",monospace;
+    --cardfont:400 26px/1 "Anton",sans-serif;
+    --mqfont:400 22px/1 "Anton",sans-serif;--mq-bg:#9DB3CF;
+    --card-img:radial-gradient(circle,#161514 34%,transparent 36%) 0 0/5px 5px,#F3EEE3}
+  .tile-a .stage{display:grid;place-items:center;text-align:center;padding:20px}
+  .a-hero{position:relative;width:100%;padding:46px 0 40px}
+  .a-hero .over{font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+  .a-hero .halftone{width:116px;height:140px;margin:16px auto 0;border:1px solid rgba(0,0,0,.2);background:#fbfaf6;padding:6px;box-shadow:0 8px 18px -10px rgba(0,0,0,.5);transform:rotate(-2deg)}
+  .a-hero .halftone div{width:100%;height:100%;
+    background:radial-gradient(circle,#161514 38%,transparent 40%) 0 0/4px 4px;
+    -webkit-mask:radial-gradient(ellipse 42% 46% at 50% 44%,#000 55%,transparent 72%),radial-gradient(ellipse 60% 30% at 50% 100%,#000 60%,transparent 75%);
+            mask:radial-gradient(ellipse 42% 46% at 50% 44%,#000 55%,transparent 72%),radial-gradient(ellipse 60% 30% at 50% 100%,#000 60%,transparent 75%)}
+  .a-hero .name{font:400 clamp(40px,7.4vw,92px)/1.05 "Rock Salt",cursive;margin:18px 0 8px;letter-spacing:-.01em}
+  .a-hero .name .st{color:var(--a1)}
+  .a-hero .sub{font:400 13px/1.6 "Space Mono",monospace}
+  .a-hero .note{position:absolute}
+  .a-hero .n1{left:9%;top:24%}.a-hero .n2{left:21%;top:46%}.a-hero .n3{right:15%;top:30%}.a-hero .n4{right:8%;top:10%}
+  @media (max-width:700px){.a-hero .note{display:none}}
+
+  /* ============ B · WARM RETRO EDITORIAL ============ */
+  .tile-b{--bg:#F6EFDD;--ink:#2A2418;--a1:#E8D77A;--a2:#A9C3A6;--a3:#E7A77B;--a4:#E3B8B8;
+    --label:"DM Mono",monospace;
+    --h2font:italic 600 46px/1 "Fraunces",serif;--h2track:-.02em;
+    --accfont:italic 400 24px/1.25 "Fraunces",serif;
+    --bodyfont:400 15px/1.6 "DM Sans",sans-serif;
+    --btnfont:500 14px "DM Sans",sans-serif;
+    --cardfont:italic 600 26px/1.05 "Fraunces",serif;
+    --mqfont:italic 500 20px/1 "Fraunces",serif;
+    --photo:radial-gradient(ellipse 50% 40% at 60% 30%,rgba(255,226,180,.55),transparent 70%),linear-gradient(160deg,#c88f5e 0%,#8a5b3d 45%,#3d2f22 100%);
+    --card-img:linear-gradient(135deg,#A9C3A6 0 50%,#E7A77B 50% 100%)}
+  .b-hero{display:grid;grid-template-columns:1.25fr 1fr;min-height:400px}
+  .b-photo{position:relative;background:var(--photo);display:grid;place-items:center;border-right:1.5px solid var(--ink);overflow:hidden}
+  .b-photo::after{content:"Foto: Platzhalter";position:absolute;left:14px;bottom:12px;font:400 10px "DM Mono",monospace;color:#f6efdd;opacity:.8}
+  .b-photo h3{font:italic 600 clamp(52px,8vw,104px)/.88 "Fraunces",serif;letter-spacing:-.03em;color:var(--a1);margin:0;text-align:center;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+  .b-photo .tag{position:absolute;background:var(--a2)}
+  .b-photo .t1{left:12%;top:18%}.b-photo .t2{right:12%;bottom:22%;background:var(--a3)}
+  .b-side{padding:36px 30px;display:flex;flex-direction:column;justify-content:center;gap:20px;background:
+    linear-gradient(var(--ink) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--ink) 1px,transparent 1px) 0 0/28px 28px,#cfe0d3;background-blend-mode:normal}
+  .b-side .panel{background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:20px 22px}
+  .b-side .panel p{font:400 22px/1.25 "Fraunces",serif;margin:0 0 14px;letter-spacing:-.01em}
+  .b-side mark{background:var(--a2);color:inherit;font-style:italic;border:1.2px solid var(--ink);border-radius:99px;padding:0 10px}
+  .b-side .panel small{display:block;font:400 13px/1.55 "DM Sans",sans-serif;opacity:.8;margin-bottom:16px}
+  .b-star{position:absolute;right:16px;top:14px;width:34px;height:34px;color:var(--a1)}
+  @media (max-width:800px){.b-hero{grid-template-columns:1fr}.b-photo{min-height:300px;border-right:0;border-bottom:1.5px solid var(--ink)}}
+
+  /* ============ C · BOLD 90s STUDIO ============ */
+  .tile-c{--bg:#FBF7F2;--ink:#1F2A1C;--a1:#E9C2D0;--a2:#DCD98C;--a3:#8A1F4E;--a4:#3F4A2B;
+    --label:"IBM Plex Mono",monospace;
+    --h2font:400 42px/1 "Bowlby One",sans-serif;--h2track:-.01em;
+    --accfont:600 15px/1.5 "IBM Plex Mono",monospace;
+    --bodyfont:400 13.5px/1.65 "IBM Plex Mono",monospace;
+    --btnfont:600 13px "Archivo",sans-serif;
+    --cardfont:400 24px/1 "Bowlby One",sans-serif;
+    --mqfont:400 22px/1 "Bowlby One",sans-serif;--mq-bg:#DCD98C;
+    --photo:radial-gradient(ellipse 45% 35% at 40% 40%,rgba(255,235,200,.6),transparent 70%),linear-gradient(200deg,#b9c06a 0%,#8d8a4c 40%,#5c4a35 100%);
+    --card-img:repeating-linear-gradient(90deg,#E9C2D0 0 22px,#FBF7F2 22px 44px)}
+  .tile-c .stage-nav{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1.5px solid var(--ink);background:var(--a1)}
+  .tile-c .stage-nav a{font:800 11px "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;text-align:center;padding:10px 4px;border-right:1.5px solid var(--ink)}
+  .tile-c .stage-nav a:last-child{border-right:0}
+  .tile-c .stage-nav a:hover{background:var(--bg)}
+  .c-hero{position:relative;background:var(--photo);min-height:300px;display:grid;place-items:center;overflow:hidden}
+  .c-hero h3{margin:0;font:400 clamp(64px,13vw,170px)/.85 "Bowlby One",sans-serif;color:#FBF7F2;letter-spacing:-.02em;text-align:center}
+  .c-hero .lines{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;display:grid;gap:3px}
+  .c-hero .lines span{font:600 11px "IBM Plex Mono",monospace;background:var(--a1);color:var(--ink);padding:1px 6px;justify-self:center}
+  .c-hero::after{content:"Foto: Platzhalter";position:absolute;right:12px;top:10px;font:400 10px "IBM Plex Mono",monospace;color:#fbf7f2;opacity:.85}
+  .c-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:30px 28px}
+  .c-intro h4{margin:0;font:400 clamp(40px,5.4vw,64px)/.92 "Bowlby One",sans-serif;color:var(--ink)}
+  .c-intro p{font:400 13px/1.7 "IBM Plex Mono",monospace;margin:0 0 16px}
+  @media (max-width:700px){.c-intro{grid-template-columns:1fr}.tile-c .stage-nav{grid-template-columns:repeat(3,1fr)}}
+
+  .foot{max-width:1200px;margin:0 auto;padding:12px 24px 60px;font:400 12px/1.6 "DM Mono",monospace;color:#5b5750}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <div>
+    <h1>Style Tiles · Portfolio Hannah Zobel · Entwurf 1</h1>
+    <p>Drei visuelle Richtungen zum Vergleichen. Fotos sind Platzhalter, Texte nur Beispiele. Fahr mit der Maus über Buttons, Karten und Polaroids.</p>
+  </div>
+  <nav class="jump" aria-label="Richtungen">
+    <a href="#a">A · Zine</a><a href="#b">B · Warm Retro</a><a href="#c">C · 90s Studio</a>
+  </nav>
+</div>
+
+<!-- ======================= A ======================= -->
+<section class="tile tile-a" id="a" aria-labelledby="a-h">
+  <div class="tile-head">
+    <div><div class="nr">Richtung A</div><h2 id="a-h">ZINE / KOPIERER</h2></div>
+    <div class="kw">Selbstgemachtes Fanzine, Rasterdruck, Handschrift, Anmerkungs-Label. Deine Markenfarben, analog gealtert. Am nächsten an deinem jetzigen CV.</div>
+  </div>
+
+  <div class="stage">
+    <div class="a-hero">
+      <div class="over">Product Designerin · Leipzig</div>
+      <div class="halftone" aria-hidden="true"><div></div></div>
+      <p class="name"><span class="st">✱</span> Hannah Zobel <span class="st">✱</span></p>
+      <div class="sub">Ich mache aus komplexen Dingen Produkte, die sich einfach anfühlen.</div>
+      <span class="note n1">User Research</span>
+      <span class="note n2">Design Systems</span>
+      <span class="note n3">Prototyping</span>
+      <span class="note n4">KI-Workflows</span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>CASE STUDIES ✱</span><span>FINTECH ✱</span><span>TRAVEL ✱</span><span>DESIGN SYSTEMS ✱</span><span>KI-WORKFLOW ✱</span><span>CASE STUDIES ✱</span><span>FINTECH ✱</span><span>TRAVEL ✱</span><span>DESIGN SYSTEMS ✱</span><span>KI-WORKFLOW ✱</span>
+  </div></div>
+
+  <div class="grid" style="padding-top:28px">
+    <div class="block col-3"><h3>Farben</h3>
+      <div class="swatches">
+        <div class="sw"><b style="background:#F3EEE3"></b><span>Papier<br>#F3EEE3</span></div>
+        <div class="sw"><b style="background:#161514"></b><span>Druckfarbe<br>#161514</span></div>
+        <div class="sw"><b style="background:#C8693A"></b><span>Terrakotta<br>#C8693A</span></div>
+        <div class="sw"><b style="background:#9DB3CF"></b><span>Staubblau<br>#9DB3CF</span></div>
+      </div>
+    </div>
+    <div class="block col-5 spec"><h3>Typografie</h3>
+      <p class="big">ARBEITEN</p>
+      <p class="acc">Hey :) ich bin Hannah</p>
+      <p>Fließtext in Space Mono: Wie können wir Menschen Sicherheit geben, wenn es um Geld und Risiko geht?</p>
+      <small>Anton (Headlines) · Rock Salt (Akzent, sparsam) · Space Mono (Text, Labels)</small>
+    </div>
+    <div class="block col-4"><h3>Elemente</h3>
+      <div class="comps" style="margin-bottom:18px">
+        <button class="btn">Case Study ansehen →</button>
+        <button class="btn ghost">Lebenslauf</button>
+        <span class="note" style="margin-left:6px">Annotation</span>
+      </div>
+      <article class="card">
+        <div class="img"></div>
+        <div class="body"><div class="meta">Evergreen · Fintech</div><h4>INTERAKTIVES MUSTERDEPOT</h4>
+          <div class="comps"><span class="tag">Research</span><span class="tag">Prototyping</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="tile tile-b" id="b" aria-labelledby="b-h">
+  <div class="tile-head">
+    <div><div class="nr">Richtung B</div><h2 id="b-h">Warm Retro Editorial</h2></div>
+    <div class="kw">70s/90s-Magazin, weiche Kursiv-Serif, Filmfotos, Pastelle (Butter, Salbei, Apricot), Raster und Pillen. Am wärmsten und am „Lifestyle-igsten“.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-bar"><i></i><i></i><i></i><span>hannahzobel.de</span></div>
+    <div class="b-hero">
+      <div class="b-photo">
+        <h3>Hannah<br>Zobel</h3>
+        <span class="tag t1">Product Design</span>
+        <span class="tag t2">Fintech &amp; Travel</span>
+      </div>
+      <div class="b-side">
+        <div class="panel">
+          <p>Ich gestalte Produkte, die sich <mark>menschlich</mark> anfühlen.</p>
+          <small>Von der ersten Interview-Frage bis zum Launch, mit Research, Prototypen und einem guten Draht zu Dev.</small>
+          <button class="btn">Meine Arbeiten →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Jetzt offen für neue Rollen ☺</span><span>Product Design ☺</span><span>Case Studies ☺</span><span>Wie ich mit KI arbeite ☺</span><span>Jetzt offen für neue Rollen ☺</span><span>Product Design ☺</span><span>Case Studies ☺</span><span>Wie ich mit KI arbeite ☺</span>
+  </div></div>
+
+  <div class="grid" style="padding-top:28px">
+    <div class="block col-3"><h3>Farben</h3>
+      <div class="swatches">
+        <div class="sw"><b style="background:#F6EFDD"></b><span>Creme<br>#F6EFDD</span></div>
+        <div class="sw"><b style="background:#2A2418"></b><span>Espresso<br>#2A2418</span></div>
+        <div class="sw"><b style="background:#E8D77A"></b><span>Butter<br>#E8D77A</span></div>
+        <div class="sw"><b style="background:#A9C3A6"></b><span>Salbei<br>#A9C3A6</span></div>
+        <div class="sw"><b style="background:#E7A77B"></b><span>Apricot<br>#E7A77B</span></div>
+        <div class="sw"><b style="background:#E3B8B8"></b><span>Altrosa<br>#E3B8B8</span></div>
+      </div>
+    </div>
+    <div class="block col-5 spec"><h3>Typografie</h3>
+      <p class="big">Arbeiten</p>
+      <p class="acc">Wo andere eine Idee sehen …</p>
+      <p>Fließtext in DM Sans: Wie können wir Menschen Sicherheit geben, wenn es um Geld und Risiko geht?</p>
+      <small>Fraunces Kursiv (Headlines) · DM Sans (Text) · DM Mono (Labels)</small>
+    </div>
+    <div class="block col-4"><h3>Elemente</h3>
+      <div class="comps" style="margin-bottom:18px">
+        <button class="btn">Case Study ansehen →</button>
+        <button class="btn ghost">Lebenslauf</button>
+        <span class="note" style="margin-left:6px">Annotation</span>
+      </div>
+      <article class="card">
+        <div class="img"></div>
+        <div class="body"><div class="meta">Evergreen · Fintech</div><h4>Interaktives Musterdepot</h4>
+          <div class="comps"><span class="tag">Research</span><span class="tag">Prototyping</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="tile tile-c" id="c" aria-labelledby="c-h">
+  <div class="tile-head">
+    <div><div class="nr">Richtung C</div><h2 id="c-h">BOLD 90s STUDIO</h2></div>
+    <div class="kw">Riesige, fette Typo über Foto, Kasten-Navigation mit Linien, Schreibmaschinen-Text, Altrosa und Limette-Oliv. Am lautesten und am grafischsten.</div>
+  </div>
+
+  <div class="stage">
+    <nav class="stage-nav" aria-label="Beispiel-Navigation">
+      <a href="#c">Start</a><a href="#c">Arbeiten</a><a href="#c">KI</a><a href="#c">Über mich</a><a href="#c">Lebenslauf</a><a href="#c">Kontakt</a>
+    </nav>
+    <div class="c-hero">
+      <h3>HANNAH</h3>
+      <div class="lines"><span>Product Designerin aus Leipzig</span><span>Fintech · Travel · Design Systems</span><span>baut mit KI</span></div>
+    </div>
+    <div class="c-intro">
+      <h4>HI, ICH<br>BIN HANNAH</h4>
+      <div>
+        <p>Ich gestalte digitale Produkte von der ersten Research-Frage bis zum Launch und baue dabei selbst mit.</p>
+        <div class="comps">
+          <figure class="polaroid" style="width:110px;margin:0;transform:rotate(-4deg)"><div class="ph"></div><figcaption>Sprint, 2025</figcaption></figure>
+          <figure class="polaroid" style="width:110px;margin:0;transform:rotate(3deg)"><div class="ph" style="background:linear-gradient(135deg,#E9C2D0,#c98a9f)"></div><figcaption>Band, 2024</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>✱ CASE STUDIES</span><span>✱ PRODUCT DESIGN</span><span>✱ KI-WORKFLOW</span><span>✱ LEBENSLAUF</span><span>✱ CASE STUDIES</span><span>✱ PRODUCT DESIGN</span><span>✱ KI-WORKFLOW</span><span>✱ LEBENSLAUF</span>
+  </div></div>
+
+  <div class="grid" style="padding-top:28px">
+    <div class="block col-3"><h3>Farben</h3>
+      <div class="swatches">
+        <div class="sw"><b style="background:#FBF7F2"></b><span>Off-White<br>#FBF7F2</span></div>
+        <div class="sw"><b style="background:#1F2A1C"></b><span>Tannengrün<br>#1F2A1C</span></div>
+        <div class="sw"><b style="background:#E9C2D0"></b><span>Altrosa<br>#E9C2D0</span></div>
+        <div class="sw"><b style="background:#DCD98C"></b><span>Limette-Oliv<br>#DCD98C</span></div>
+      </div>
+    </div>
+    <div class="block col-5 spec"><h3>Typografie</h3>
+      <p class="big">ARBEITEN</p>
+      <p class="acc">Hey :) ich bin Hannah</p>
+      <p>Fließtext in IBM Plex Mono: Wie können wir Menschen Sicherheit geben, wenn es um Geld und Risiko geht?</p>
+      <small>Bowlby One (Headlines) · IBM Plex Mono (Text) · Archivo (Navigation, Buttons)</small>
+    </div>
+    <div class="block col-4"><h3>Elemente</h3>
+      <div class="comps" style="margin-bottom:18px">
+        <button class="btn">Case Study ansehen →</button>
+        <button class="btn ghost">Lebenslauf</button>
+        <span class="note" style="margin-left:6px">Annotation</span>
+      </div>
+      <article class="card">
+        <div class="img"></div>
+        <div class="body"><div class="meta">Evergreen · Fintech</div><h4>MUSTERDEPOT</h4>
+          <div class="comps"><span class="tag">Research</span><span class="tag">Prototyping</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<p class="foot">Alle Richtungen lassen sich mischen, z. B. die Label von A mit den Farben von B. Echte Fotos (Porträt, Polaroids aus Sprints, Band) machen später den größten Unterschied.</p>
+</body>
+</html>

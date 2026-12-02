@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startseite – Entwurf C · Hannah Zobel</title>
+<!-- Nur für den Entwurf: Google Fonts. Auf der echten Website selbst gehostet (DSGVO). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F2; --ink:#1F2A1C; --rosa:#E9C2D0; --oliv:#DCD98C; --beere:#8A1F4E; --moos:#3F4A2B;
+    --line:1.5px solid var(--ink);
+    --display:"Bowlby One","Arial Black",sans-serif;
+    --sans:"Archivo",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --wrap:1240px; --pad:clamp(18px,4vw,40px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.10;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--beere);outline-offset:3px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:1000}
+  .skip:focus{left:8px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .label{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .hl{background:var(--rosa);padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .star{color:var(--beere)}
+
+  /* ---------- Navigation ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:var(--rosa);border-bottom:var(--line)}
+  .nav ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);max-width:none}
+  .nav li{border-right:var(--line)}
+  .nav li:last-child{border-right:0}
+  .nav a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 10px;text-decoration:none;font:800 12.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;transition:background .2s}
+  .nav a:hover{background:var(--bg)}
+  .nav a[aria-current="page"]{background:var(--bg)}
+  .nav .burger{display:none}
+  @media (max-width:820px){
+    .nav ul{grid-template-columns:1fr}
+    .nav li.m-hide{display:none}
+    .nav li.m-menu{display:block}
+    .nav .burger{display:flex}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:min(86vh,760px);display:grid;place-items:center;overflow:hidden;border-bottom:var(--line);
+    background:
+      radial-gradient(ellipse 30% 42% at 50% 40%,rgba(255,236,205,.55),transparent 70%),
+      radial-gradient(ellipse 70% 60% at 50% 110%,rgba(60,45,30,.55),transparent 70%),
+      linear-gradient(200deg,#b9c06a 0%,#8d8a4c 42%,#5c4a35 100%)}
+  .hero .ph-note{position:absolute;right:16px;top:14px;font:400 11px var(--mono);color:var(--bg);opacity:.85}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hero-inner{position:relative;display:grid;justify-items:center;padding:clamp(48px,8vh,90px) 0 clamp(40px,7vh,80px)}
+
+  /* Porträt: Foto wird schwarzweiß, kontrastreich, mit Rasterpunkten + Körnung */
+  .portrait{position:relative;width:clamp(240px,28vw,380px);aspect-ratio:4/5;background:var(--bg);border:var(--line);overflow:hidden;
+    box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.5deg)}
+  .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.35) brightness(1.05)}
+  .portrait::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle,transparent 42%,rgba(251,247,242,.55) 44%) 0 0/4px 4px;mix-blend-mode:screen}
+  .portrait::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+  /* Platzhalter, bis das echte Foto da ist: Rasterpunkt-Silhouette */
+  .portrait .ph-silhouette{position:absolute;inset:0;
+    background:radial-gradient(circle,var(--ink) 38%,transparent 41%) 0 0/5px 5px;
+    -webkit-mask:radial-gradient(ellipse 30% 26% at 50% 36%,#000 60%,transparent 78%),radial-gradient(ellipse 52% 34% at 50% 100%,#000 62%,transparent 80%);
+            mask:radial-gradient(ellipse 30% 26% at 50% 36%,#000 60%,transparent 78%),radial-gradient(ellipse 52% 34% at 50% 100%,#000 62%,transparent 80%)}
+  .portrait .ph-label{position:absolute;left:10px;top:10px;z-index:2;font:500 10.5px var(--mono);background:var(--bg);border:1.2px solid var(--ink);padding:3px 7px}
+
+  .hero .lines{margin-top:clamp(28px,4vh,40px);display:grid;gap:6px;justify-items:center;text-align:center}
+  .hero .lines span{font:600 clamp(14px,1.6vw,19px)/1.35 var(--mono);background:var(--rosa);padding:3px 10px;border:1.2px solid var(--ink)}
+  .badge{position:absolute;left:calc(50% + clamp(120px,14vw,190px) - 40px);top:clamp(24px,5vh,56px);width:clamp(96px,10vw,128px);aspect-ratio:1;color:var(--ink);z-index:3}
+  .badge svg{width:100%;height:100%;transform:rotate(-18deg)}
+  .badge .core{position:absolute;inset:28%;display:grid;place-items:center;background:var(--oliv);border:var(--line);border-radius:50%;font:400 26px var(--display)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- Laufband ---------- */
+  .marquee{overflow:hidden;background:var(--oliv);border-bottom:var(--line);white-space:nowrap}
+  .marquee .track{display:inline-flex;animation:mq 30s linear infinite;padding:12px 0}
+  .marquee span{font:400 clamp(18px,2.2vw,26px)/1 var(--display);padding:0 18px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- Intro ---------- */
+  .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(56px,9vw,120px) 0}
+  .intro h2{margin:0;font:400 clamp(48px,7vw,96px)/.9 var(--display);letter-spacing:-.015em}
+  .intro p{margin:0 0 22px;font:400 clamp(17px,1.5vw,20px)/1.55 var(--sans);max-width:36ch}
+  .intro .label{margin-bottom:18px;display:block}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--sans);text-decoration:none;border:var(--line);border-radius:99px;padding:12px 22px;background:var(--rosa);transition:transform .2s ease,box-shadow .2s ease}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn.ghost{background:transparent}
+  .btn.dark{background:var(--ink);color:var(--bg)}
+  .polas{display:flex;gap:14px;margin-top:34px}
+  .polaroid{margin:0;width:clamp(110px,13vw,150px);background:#fffdf8;padding:8px 8px 28px;border:1px solid rgba(0,0,0,.14);box-shadow:0 12px 26px -14px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .polaroid:hover{transform:rotate(0) translateY(-4px) scale(1.04)!important}
+  .polaroid .ph{aspect-ratio:4/5}
+  .polaroid figcaption{font:400 11px var(--mono);text-align:center;margin-top:8px;opacity:.7}
+
+  /* ---------- Section-Kopf ---------- */
+  .sec-head{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end;padding:clamp(48px,7vw,90px) 0 28px;border-top:var(--line)}
+  .sec-head h2{margin:0;font:400 clamp(40px,6vw,80px)/.9 var(--display);letter-spacing:-.015em}
+  .sec-head p{margin:0;max-width:40ch;font:400 15px/1.55 var(--sans)}
+
+  /* ---------- Case Studies ---------- */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.5vw,32px);padding-bottom:clamp(56px,8vw,110px)}
+  .case{display:flex;flex-direction:column;border:var(--line);border-radius:8px;overflow:hidden;background:var(--bg);text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .case:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .case .visual{position:relative;aspect-ratio:16/10;border-bottom:var(--line);overflow:hidden;display:grid;place-items:center}
+  .case .num{position:absolute;left:14px;top:12px;font:400 22px var(--display)}
+  .case .soon{position:absolute;right:14px;top:14px;font:600 11px var(--mono);background:var(--bg);border:1.2px solid var(--ink);padding:3px 8px;border-radius:99px}
+  .screen{width:44%;aspect-ratio:9/16;max-height:82%;background:#fffdf8;border:var(--line);border-radius:14px;padding:12% 9% 0;display:grid;align-content:start;gap:8px;box-shadow:0 18px 30px -18px rgba(0,0,0,.55);transform:rotate(-3deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .case:hover .screen{transform:rotate(0) translateY(-6px)}
+  .screen i{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+  .screen i.b{height:46px;border-radius:8px;background:var(--fill,var(--oliv))}
+  .screen i.s{width:60%}
+  .screen.wide{width:64%;aspect-ratio:16/10;border-radius:8px;padding:5% 5% 0;grid-template-columns:repeat(3,1fr)}
+  .screen.wide i.b{height:34px}
+  .note{position:absolute;font:500 11.5px/1 var(--mono);background:var(--bg);border:1.2px solid var(--ink);padding:6px 9px 6px 10px;white-space:nowrap}
+  .note::before{content:"";position:absolute;left:-5px;top:-5px;width:8px;height:8px;background:var(--beere);border:1px solid var(--ink)}
+  .case .body{padding:20px 22px 24px;display:grid;gap:8px}
+  .case .meta{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .case h3{margin:0;font:400 clamp(24px,2.5vw,32px)/1 var(--display);letter-spacing:-.01em}
+  .case p{margin:0;font:400 15.5px/1.5 var(--sans);max-width:46ch}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tag{font:400 12px var(--mono);border:1.2px solid var(--ink);border-radius:99px;padding:4px 10px}
+  .all{display:flex;justify-content:center;padding-bottom:clamp(56px,8vw,110px);margin-top:calc(-1 * clamp(24px,4vw,60px))}
+
+  /* ---------- KI ---------- */
+  .ki{background:var(--ink);color:var(--bg);border-block:var(--line)}
+  .ki .sec-head{border-top:0}
+  .ki .sec-head h2 .hl{color:var(--ink)}
+  .ki-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:28px}
+  .step{border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:8px;padding:22px}
+  .step .label{color:var(--oliv)}
+  .step h3{margin:12px 0 8px;font:400 26px/1 var(--display)}
+  .step p{margin:0;font:400 15px/1.55 var(--sans);opacity:.9}
+  .term{border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:8px;overflow:hidden;margin-bottom:clamp(56px,8vw,110px)}
+  .term .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)}
+  .term .bar i{width:10px;height:10px;border-radius:50%;border:1.2px solid var(--bg)}
+  .term pre{margin:0;padding:18px 20px;font:400 13.5px/1.75 var(--mono);white-space:pre-wrap;color:var(--bg)}
+  .term .c{color:var(--oliv)} .term .p{color:var(--rosa)}
+  .ki .btn{background:var(--oliv);color:var(--ink);border-color:var(--bg)}
+
+  /* ---------- Weg / Über mich ---------- */
+  .about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-bottom:clamp(56px,8vw,110px)}
+  .stack{position:relative;height:clamp(300px,32vw,400px)}
+  .stack .polaroid{position:absolute;width:clamp(150px,17vw,200px)}
+  .path{list-style:none;margin:0 0 26px;padding:0;border-left:var(--line)}
+  .path li{position:relative;padding:0 0 18px 22px}
+  .path li::before{content:"✱";position:absolute;left:-9px;top:-3px;background:var(--bg);color:var(--beere);font-size:16px;line-height:1}
+  .path .label{display:block;opacity:.7;margin-bottom:2px}
+  .path b{font:600 18px/1.3 var(--sans)}
+  .about p{margin:0 0 22px;max-width:44ch}
+
+  /* ---------- Kontakt ---------- */
+  .contact{background:var(--rosa);border-top:var(--line);text-align:center;padding:clamp(60px,10vw,130px) 0}
+  .contact h2{margin:0 0 18px;font:400 clamp(52px,11vw,150px)/.85 var(--display);letter-spacing:-.02em}
+  .contact p{margin:0 auto 28px;max-width:40ch}
+  .contact .btns{justify-content:center}
+  .contact .btn{background:var(--bg)}
+  .contact .btn.dark{background:var(--ink)}
+
+  footer{border-top:var(--line);background:var(--bg)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding-block:18px;font:400 12.5px var(--mono)}
+  footer nav{display:flex;gap:18px}
+
+  /* ---------- Reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .intro,.about{grid-template-columns:1fr}
+    .cases{grid-template-columns:1fr}
+    .ki-grid{grid-template-columns:1fr}
+    .badge{left:auto;right:14px;top:18px}
+    .stack{height:300px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .marquee .track,.badge svg{animation:none}
+    .rv{opacity:1;transform:none;transition:none}
+    .btn,.case,.screen,.polaroid{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="nav">
+  <nav aria-label="Hauptnavigation">
+    <ul>
+      <li class="m-hide"><a href="#arbeiten">Arbeiten</a></li>
+      <li class="m-hide"><a href="#ki">KI</a></li>
+      <li class="m-hide"><a href="#ueber">Über mich</a></li>
+      <li class="m-hide"><a href="#kontakt">Lebenslauf</a></li>
+      <li class="m-hide"><a href="#kontakt">Kontakt</a></li>
+      <li class="m-menu" hidden><a class="burger" href="#kontakt">Menü ☰</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-label="Einleitung">
+    <h1 class="sr-only">Hannah Zobel, Product Designerin aus Leipzig</h1>
+    <div class="hero-inner">
+    <figure class="portrait" style="margin:0">
+      <!-- Echtes Foto hier einsetzen: <img src="fotos/portrait.jpg" alt="Porträt von Hannah Zobel"> und Platzhalter löschen -->
+      <div class="ph-silhouette" aria-hidden="true"></div>
+      <span class="ph-label">Dein Foto kommt hier hin</span>
+    </figure>
+    <div class="lines" aria-hidden="true">
+      <span>Product Designerin aus Leipzig</span>
+      <span>Fintech · Travel · Design Systems</span>
+      <span>baut mit KI</span>
+    </div>
+    <div class="badge" aria-label="Offen für neue Rollen">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#FBF7F2" stroke="#1F2A1C" stroke-width="3"/>
+        <text font-family="IBM Plex Mono, monospace" font-weight="600" font-size="16" letter-spacing="2.2" fill="#1F2A1C">
+          <textPath href="#circ">OFFEN FÜR NEUE ROLLEN ✱ OFFEN FÜR NEUE ROLLEN ✱</textPath>
+        </text>
+      </svg>
+      <span class="core" aria-hidden="true">✱</span>
+    </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>✱ CASE STUDIES</span><span>✱ PRODUCT DESIGN</span><span>✱ USER RESEARCH</span><span>✱ DESIGN SYSTEMS</span><span>✱ KI-WORKFLOW</span>
+    <span>✱ CASE STUDIES</span><span>✱ PRODUCT DESIGN</span><span>✱ USER RESEARCH</span><span>✱ DESIGN SYSTEMS</span><span>✱ KI-WORKFLOW</span>
+  </div></div>
+
+  <!-- INTRO -->
+  <section class="wrap intro" aria-labelledby="intro-h">
+    <h2 id="intro-h" class="rv">HI, ICH<br>BIN HANNAH</h2>
+    <div class="rv">
+      <span class="label">Platzhalter-Text</span>
+      <p>Ich gestalte digitale Produkte von der ersten Research-Frage bis zum Launch. Am liebsten dort, wo Dinge kompliziert sind und sich trotzdem einfach anfühlen sollen: Geld, Reisen, Vertrauen.</p>
+      <div class="btns">
+        <a class="btn" href="#arbeiten">Meine Arbeiten →</a>
+        <a class="btn ghost" href="#kontakt">Lebenslauf</a>
+      </div>
+      <div class="polas">
+        <figure class="polaroid" style="transform:rotate(-4deg)"><div class="ph" style="background:linear-gradient(160deg,#c9c27a,#6e6440)"></div><figcaption>Design Sprint</figcaption></figure>
+        <figure class="polaroid" style="transform:rotate(3deg)"><div class="ph" style="background:linear-gradient(160deg,#E9C2D0,#b0778d)"></div><figcaption>Testessen</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARBEITEN -->
+  <section id="arbeiten" aria-labelledby="arb-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="arb-h">AUSGEWÄHLTE<br>ARBEITEN</h2>
+        <p>Vier Projekte aus Fintech und Travel: von Research über Konzept bis zum System, auf dem andere weiterbauen.</p>
+      </div>
+      <div class="cases">
+        <a class="case rv" href="#arbeiten">
+          <div class="visual" style="background:var(--rosa)">
+            <span class="num">01</span><span class="soon">Case Study folgt</span>
+            <div class="screen" style="--fill:var(--oliv)"><i class="s"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="s"></i></div>
+            <span class="note" style="left:8%;bottom:16%">Buchungsflow</span>
+          </div>
+          <div class="body">
+            <div class="meta">flüge.de · 2026 · UX/UI Design</div>
+            <h3>FLÜGE.DE PROJEKT</h3>
+            <p>Platzhalter, bis du die Projekte von flüge.de lieferst.</p>
+            <div class="tags"><span class="tag">Travel</span><span class="tag">E-Commerce</span></div>
+          </div>
+        </a>
+        <a class="case rv" href="#arbeiten">
+          <div class="visual" style="background:var(--oliv)">
+            <span class="num">02</span>
+            <div class="screen" style="--fill:var(--rosa)"><i class="s"></i><i class="b"></i><i></i><i class="s"></i><i></i><i class="b"></i></div>
+            <span class="note" style="right:7%;top:24%">Matching-Prinzip</span>
+            <span class="note" style="left:7%;bottom:18%">Compliance ✓</span>
+          </div>
+          <div class="body">
+            <div class="meta">Evergreen · 2025 · End-to-End UX</div>
+            <h3>PERSÖNLICHER RISIKOTYP</h3>
+            <p>Wie ein Prinzip aus Dating-Apps Finanz-Einsteiger:innen hilft, ihr eigenes Risiko zu verstehen.</p>
+            <div class="tags"><span class="tag">Design Sprint</span><span class="tag">Research</span><span class="tag">Prototyping</span></div>
+          </div>
+        </a>
+        <a class="case rv" href="#arbeiten">
+          <div class="visual" style="background:#cfd6c4">
+            <span class="num">03</span>
+            <div class="screen wide" style="--fill:var(--rosa)"><i class="b"></i><i class="b" style="background:var(--oliv)"></i><i class="b" style="background:var(--ink)"></i><i></i><i class="s"></i><i></i></div>
+            <span class="note" style="left:7%;top:20%">WCAG 2.1</span>
+            <span class="note" style="right:7%;bottom:14%">v1.0 · Changelog</span>
+          </div>
+          <div class="body">
+            <div class="meta">Evergreen · 2025 · Design System Lead</div>
+            <h3>DESIGN SYSTEM</h3>
+            <p>Vom Rebranding zum barrierefreien System für Web und App, das heute im Sprint-Rhythmus wächst.</p>
+            <div class="tags"><span class="tag">Design Systems</span><span class="tag">Accessibility</span><span class="tag">Dev-Handoff</span></div>
+          </div>
+        </a>
+        <a class="case rv" href="#arbeiten">
+          <div class="visual" style="background:#e9d9c4">
+            <span class="num">04</span>
+            <div class="screen" style="--fill:var(--oliv)"><i class="b"></i><i class="s"></i><i></i><i class="b" style="background:var(--rosa)"></i><i></i></div>
+            <span class="note" style="right:8%;top:20%">68 % unsicher</span>
+            <span class="note" style="left:8%;bottom:20%">Usability-Test</span>
+          </div>
+          <div class="body">
+            <div class="meta">Evergreen · 2023 · End-to-End UX</div>
+            <h3>INTERAKTIVES MUSTERDEPOT</h3>
+            <p>Geldanlage ausprobieren, bevor man sich traut: ein risikofreier Einstieg für Unentschlossene.</p>
+            <div class="tags"><span class="tag">Interviews</span><span class="tag">Journey Mapping</span><span class="tag">Testing</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KI -->
+  <section class="ki" id="ki" aria-labelledby="ki-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="ki-h">WIE ICH MIT<br><span class="hl">KI</span> ARBEITE</h2>
+        <p>KI ist mein Sparringspartner, nicht mein Ersatz. Diese Website ist das beste Beispiel: entworfen von mir, gebaut zusammen mit Claude.</p>
+      </div>
+      <div class="ki-grid">
+        <div class="step rv"><span class="label">01 · Verstehen</span><h3>DENKEN</h3><p>Research-Synthese, Interview-Leitfäden, Konkurrenzanalysen schneller aufbereiten. Die Schlüsse ziehe ich selbst.</p></div>
+        <div class="step rv"><span class="label">02 · Bauen</span><h3>BAUEN</h3><p>Vom Figma-Entwurf zum echten Prototypen in Code. Ideen testen, solange sie noch billig sind.</p></div>
+        <div class="step rv"><span class="label">03 · Prüfen</span><h3>PRÜFEN</h3><p>Kontraste, Barrierefreiheit, Microcopy-Varianten: KI findet Lücken, ich entscheide.</p></div>
+      </div>
+      <div class="term rv" aria-label="Beispiel aus dem Arbeitsprotokoll">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># So ist diese Seite entstanden (Platzhalter)</span>
+<span class="p">hannah ›</span> Ich will analoge 90s-Vibes, aber erstklassig digital.
+<span class="p">claude ›</span> Drei Style Tiles: Zine, Warm Retro, 90s Studio …
+<span class="p">hannah ›</span> C. Aber Case Studies müssen ruhig und lesbar bleiben.</pre>
+      </div>
+      <div class="all" style="margin-top:-40px"><a class="btn" href="#ki">Mehr zu meinem KI-Workflow →</a></div>
+    </div>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section id="ueber" aria-labelledby="ueber-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="ueber-h">MEIN WEG</h2>
+        <p>Kein gerader Lebenslauf, und genau das hilft mir, Produkte aus vielen Blickwinkeln zu sehen.</p>
+      </div>
+      <div class="about">
+        <div class="stack rv" aria-hidden="true">
+          <figure class="polaroid" style="left:2%;top:8%;transform:rotate(-6deg)"><div class="ph" style="background:linear-gradient(160deg,#a3ad6a,#4c4630)"></div><figcaption>Auf der Bühne</figcaption></figure>
+          <figure class="polaroid" style="left:34%;top:0;transform:rotate(4deg)"><div class="ph" style="background:linear-gradient(160deg,#e7c9a9,#9c6d4e)"></div><figcaption>Unterwegs</figcaption></figure>
+          <figure class="polaroid" style="left:18%;top:30%;transform:rotate(-1deg)"><div class="ph" style="background:linear-gradient(160deg,#E9C2D0,#9b6a7f)"></div><figcaption>Platzhalter</figcaption></figure>
+        </div>
+        <div class="rv">
+          <ol class="path">
+            <li><span class="label">Ausbildung</span><b>Bankkauffrau</b>: Finanzen aus Sicht der Kund:innen</li>
+            <li><span class="label">Studium</span><b>Buch- und Medienproduktion</b>, HTWK Leipzig, mit Automatisierung per Skript</li>
+            <li><span class="label">2021–2026</span><b>UX/UI Design bei Evergreen</b>: Fintech, Research, Design System</li>
+            <li><span class="label">Seit 2026</span><b>UX/UI Design bei flüge.de</b>: Travel</li>
+          </ol>
+          <p>Außerhalb der Arbeit stehe ich mit meiner Band auf der Bühne, bin auf Reisen oder draußen.</p>
+          <a class="btn ghost" href="#ueber">Mehr über mich →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="wrap">
+      <h2 id="kontakt-h" class="rv">LASS UNS<br>REDEN</h2>
+      <p class="rv">Ich suche eine neue Rolle im Product Design. Wenn du ein Team hast, das gute Produkte ernst nimmt, freu ich mich von dir zu hören.</p>
+      <div class="btns rv">
+        <a class="btn dark" href="#kontakt">E-Mail schreiben</a>
+        <a class="btn" href="#kontakt">LinkedIn</a>
+        <a class="btn" href="#kontakt">Lebenslauf (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hannah Zobel · gebaut mit Astro &amp; KI</span>
+    <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<script>
+  // Sanftes Einblenden beim Scrollen (nur wenn Bewegung erlaubt ist)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+---
+/**
+ * Startseite – nach dem Entwurf design/startseite-c.html.
+ * Die Texte stehen in src/data/startseite.ts, die Projekte kommen aus
+ * der Content Collection "case-studies" (featured: true).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/startseite/Hero.astro';
+import Laufband from '../components/startseite/Laufband.astro';
+import Intro from '../components/startseite/Intro.astro';
+import KiAbschnitt from '../components/startseite/KiAbschnitt.astro';
+import MeinWeg from '../components/startseite/MeinWeg.astro';
+import Kontakt from '../components/startseite/Kontakt.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CaseGrid from '../components/CaseGrid.astro';
+import { startseite } from '../data/startseite';
+import { ladeCaseStudies } from '../i18n/caseStudies';
+import { url, type Sprache } from '../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const texte = startseite[sprache];
+const ausgewaehlt = (await ladeCaseStudies(sprache)).filter((cs) => cs.daten.featured);
+const beschreibung = {
+  de: 'Hannah Zobel, Product Designerin aus Leipzig. Ausgewählte Arbeiten und Case Studies. (Platzhalter)',
+  en: 'Hannah Zobel, product designer from Leipzig. Selected work and case studies. (Placeholder)',
+}[sprache];
+---
+
+<BaseLayout sprache={sprache} seite="start" description={beschreibung}>
+  <Hero sprache={sprache} />
+  <Laufband begriffe={texte.laufband} />
+  <Intro sprache={sprache} />
+
+  <section id="arbeiten" aria-labelledby="arbeiten-titel">
+    <div class="container">
+      <SectionHead id="arbeiten-titel" text={texte.arbeiten.text}>
+        {texte.arbeiten.titel[0]}<br />{texte.arbeiten.titel[1]}
+      </SectionHead>
+      <CaseGrid sprache={sprache} eintraege={ausgewaehlt} />
+      <div class="alle">
+        <a class="btn" href={url('arbeiten', sprache)}>{texte.arbeiten.alle}</a>
+      </div>
+    </div>
+  </section>
+
+  <KiAbschnitt sprache={sprache} />
+  <MeinWeg sprache={sprache} />
+  <Kontakt sprache={sprache} />
+</BaseLayout>
+
+<style>
+  .alle {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-7) var(--space-section);
+  }
+</style>

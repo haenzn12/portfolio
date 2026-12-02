@@ -3,23 +3,25 @@
  * Raster aus Case-Study-Karten (2 Spalten, mobil 1 Spalte).
  * Sortiert nach dem Feld "reihenfolge".
  */
-import type { CollectionEntry } from 'astro:content';
 import CaseStudyCard from './CaseStudyCard.astro';
+import type { CaseStudy } from '../i18n/caseStudies';
+import type { Sprache } from '../i18n/sprachen';
 
 interface Props {
-  eintraege: CollectionEntry<'case-studies'>[];
+  sprache: Sprache;
+  /** schon sortiert (siehe ladeCaseStudies) */
+  eintraege: CaseStudy[];
   ebene?: 'h2' | 'h3';
 }
 
-const { eintraege, ebene = 'h3' } = Astro.props;
-const sortiert = [...eintraege].sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+const { sprache, eintraege, ebene = 'h3' } = Astro.props;
 ---
 
 <ul class="cases" role="list">
   {
-    sortiert.map((eintrag, i) => (
+    eintraege.map((cs, i) => (
       <li class="reveal">
-        <CaseStudyCard eintrag={eintrag} nummer={i + 1} ebene={ebene} />
+        <CaseStudyCard sprache={sprache} caseStudy={cs} nummer={i + 1} ebene={ebene} />
       </li>
     ))
   }

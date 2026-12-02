@@ -1,0 +1,22 @@
+---
+/**
+ * Detailseite einer Case Study. Für jede Datei in
+ * src/content/case-studies/de/ wird automatisch eine Seite erzeugt.
+ * Inhalt und Gestaltung: src/seiten/CaseStudy.astro
+ */
+import CaseStudySeite from '../../../seiten/CaseStudy.astro';
+import { ladeCaseStudies, type CaseStudy } from '../../../i18n/caseStudies';
+
+export async function getStaticPaths() {
+  const alle = await ladeCaseStudies('en');
+  return alle.map((caseStudy) => ({ params: { slug: caseStudy.slug }, props: { caseStudy } }));
+}
+
+interface Props {
+  caseStudy: CaseStudy;
+}
+
+const { caseStudy } = Astro.props;
+---
+
+<CaseStudySeite sprache="en" caseStudy={caseStudy} />

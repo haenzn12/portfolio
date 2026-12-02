@@ -2,7 +2,7 @@
 
 Persönliche Portfolio-Website, gebaut mit [Astro](https://astro.build) (statische Seite, TypeScript, Plain CSS).
 
-> **Status:** Grundgerüst. Alle Texte sind Platzhalter, das visuelle Design ist bewusst neutral und noch nicht festgelegt.
+> **Status:** Design „Bold 90s Studio“ umgesetzt, Deutsch und Englisch. Alle Texte sind Platzhalter, die englischen Texte sind ungeprüfte Übersetzungen.
 
 ## Lokal starten
 
@@ -21,34 +21,39 @@ npm run preview  # gebaute Seite lokal ansehen
 └── src/
     ├── content.config.ts     Regeln (Schema) für die Case Studies
     ├── content/
-    │   └── case-studies/     ← EINE Markdown-Datei pro Case Study
+    │   └── case-studies/
+    │       ├── de/           ← EINE Markdown-Datei pro Case Study (Deutsch, inkl. Layout-Feldern)
+    │       └── en/           ← gleicher Dateiname, nur englische Texte
     ├── data/
-    │   ├── site.ts           Name, Navigation, Kontakt-Links
+    │   ├── site.ts           Name, Kontakt-Links
+    │   ├── startseite.ts     ← Texte der Startseite (DE + EN)
     │   └── cv.ts             ← Lebenslauf-Daten (DE + EN)
+    ├── i18n/
+    │   ├── sprachen.ts       Adressen aller Seiten pro Sprache, Texte von Navigation/Buttons
+    │   └── caseStudies.ts    lädt Case Studies in einer Sprache
+    ├── seiten/               ← Inhalt jeder Seite (einmal, für beide Sprachen)
     ├── layouts/
     │   └── BaseLayout.astro  Rahmen jeder Seite: <head>/SEO, Header, Footer
     ├── components/           Wiederverwendbare Bausteine (Header, Footer, Kachel, Hinweisbox)
-    ├── pages/                Jede Datei = eine Seite (Dateiname = URL)
-    │   ├── index.astro       /
-    │   ├── arbeiten/         /arbeiten/ und /arbeiten/<case-study>/
-    │   ├── ki.astro          /ki/
-    │   ├── ueber-mich.astro  /ueber-mich/
-    │   ├── lebenslauf.astro  /lebenslauf/
-    │   ├── impressum.astro   /impressum/
-    │   ├── datenschutz.astro /datenschutz/
-    │   └── 404.astro         Fehlerseite
+    ├── pages/                Jede Datei = eine Adresse (ruft nur den Baustein aus seiten/ auf)
+    │   ├── index.astro …     Deutsch: /, /arbeiten/, /ki/, /ueber-mich/, /lebenslauf/ …
+    │   ├── en/               Englisch: /en/, /en/work/, /en/ai/, /en/about/, /en/cv/ …
+    │   └── 404.astro         Fehlerseite (zweisprachig)
     └── styles/
         ├── tokens.css        ← Design-Tokens: Farben, Schrift, Abstände, Radien
-        └── global.css        Basis-Styles, die nur Tokens verwenden
+        ├── global.css        Basis-Styles, die nur Tokens verwenden
+        └── md-ansicht.css    Markdown-Ansicht („MD“ im Umschalter)
 ```
 
 **Design ändern:** Fast alles lässt sich über `src/styles/tokens.css` steuern. Komponenten verwenden ausschließlich diese Variablen.
 
 ## Neue Case Study anlegen
 
-1. Eine bestehende Datei in `src/content/case-studies/` kopieren, z. B. `musterdepot.md`.
-2. Umbenennen. Der Dateiname wird zur URL: `mein-projekt.md` → `/arbeiten/mein-projekt/`
+1. Eine bestehende Datei in `src/content/case-studies/de/` kopieren, z. B. `musterdepot.md`.
+2. Umbenennen. Der Dateiname wird zur URL: `mein-projekt.md` → `/arbeiten/mein-projekt/` und `/en/work/mein-projekt/`
    (nur Kleinbuchstaben, Ziffern und Bindestriche, keine Umlaute).
+   Für Englisch eine Datei mit **gleichem Namen** in `src/content/case-studies/en/` anlegen (nur Texte).
+   Fehlt sie, zeigt die englische Seite die deutsche Fassung.
 3. Den Kopfbereich zwischen den `---` ausfüllen:
 
    | Feld               | Bedeutung                                              |
@@ -64,6 +69,13 @@ npm run preview  # gebaute Seite lokal ansehen
    | `coverAlt`         | optional: Alternativtext zum Bild                      |
    | `reihenfolge`      | Zahl, kleiner = weiter oben                            |
    | `featured`         | `true` = erscheint auf der Startseite                  |
+   | `inArbeit`         | `true` = Karte zeigt „Case Study folgt“                |
+   | `kartenfarbe`      | `rosa`, `oliv`, `salbei` oder `sand`                   |
+   | `bildschirm`       | `hoch` (App) oder `breit` (Web)                        |
+   | `anmerkungen`      | optional: bis zu 3 Labels auf der Karte, mit Position  |
+
+   `reihenfolge`, `featured`, `inArbeit`, `kartenfarbe`, `bildschirm` und `cover` stehen **nur in der deutschen Datei**
+   und gelten für beide Sprachen.
 
 4. Die Abschnitte (TL;DR, Problem, Meine Rolle, Prozess, Lösung, Ergebnis/Impact, Learnings) ausfüllen.
    Die gelben Platzhalter-Kästen sind Markdown-Zitate (`> …`) und verschwinden, wenn man sie durch normalen Text ersetzt.

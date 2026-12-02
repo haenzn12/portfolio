@@ -4,18 +4,26 @@
  * Adressen kommen aus src/data/site.ts.
  */
 import { kontakt } from '../../data/site';
-import { kontaktText } from '../../data/startseite';
+import { startseite } from '../../data/startseite';
+import { url, type Sprache } from '../../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const k = startseite[sprache].kontakt;
 ---
 
 <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
   <div class="container">
-    <h2 id="kontakt-titel" class="reveal">Lass uns<br />reden</h2>
-    <p class="reveal">{kontaktText}</p>
+    <h2 id="kontakt-titel" class="reveal">{k.titel[0]}<br />{k.titel[1]}</h2>
+    <p class="reveal">{k.text}</p>
     <div class="btns reveal">
-      <a class="btn btn--dunkel" href={`mailto:${kontakt.email}`}>E-Mail schreiben</a>
-      <a class="btn btn--hell" href={kontakt.linkedin} rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn btn--dunkel" href={`mailto:${kontakt.email}`}>{k.email}</a>
+      <a class="btn btn--hell" href={kontakt.linkedin} rel="noopener noreferrer">{k.linkedin}</a>
       <!-- TODO: auf das PDF verlinken, sobald es existiert („Lebenslauf (PDF)“) -->
-      <a class="btn btn--hell" href="/lebenslauf/">Lebenslauf</a>
+      <a class="btn btn--hell" href={url('lebenslauf', sprache)}>{k.lebenslauf}</a>
     </div>
   </div>
 </section>

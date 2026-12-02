@@ -3,17 +3,24 @@
  * Fußbereich: Copyright und rechtliche Seiten (Mono, eine Zeile).
  */
 import { site } from '../data/site';
+import { ui, url, type Sprache } from '../i18n/sprachen';
 
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = ui[sprache].footer;
 const jahr = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {jahr} {site.name} · gebaut mit Astro &amp; KI</p>
-    <nav aria-label="Rechtliches">
+    <p>© {jahr} {site.name} · {t.gebaut}</p>
+    <nav aria-label={t.rechtliches}>
       <ul>
-        <li><a href="/impressum/">Impressum</a></li>
-        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href={url('impressum', sprache)}>{t.impressum}</a></li>
+        <li><a href={url('datenschutz', sprache)}>{t.datenschutz}</a></li>
       </ul>
     </nav>
   </div>

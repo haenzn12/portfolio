@@ -1,0 +1,35 @@
+---
+/**
+ * Über mich
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TodoHinweis from '../components/TodoHinweis.astro';
+import type { Sprache } from '../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = {
+  de: {
+    titel: 'Über mich',
+    beschreibung: 'Über Hannah Zobel, Product Designerin. (Platzhalter)',
+    hinweis: 'Platzhalter',
+    text: 'Persönlicher Text: Werdegang, Arbeitsweise, was mich antreibt. Optional ein Foto.',
+  },
+  en: {
+    titel: 'About me',
+    beschreibung: 'About Hannah Zobel, product designer. (Placeholder)',
+    hinweis: 'Placeholder',
+    text: 'Personal text: background, way of working, what drives me. Optionally a photo.',
+  },
+}[sprache];
+---
+
+<BaseLayout sprache={sprache} seite="ueberMich" title={t.titel} description={t.beschreibung}>
+  <div class="container section prose">
+    <h1>{t.titel}</h1>
+    <TodoHinweis titel={t.hinweis}>{t.text}</TodoHinweis>
+  </div>
+</BaseLayout>

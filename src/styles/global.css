@@ -40,6 +40,23 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* --- 90er-Cursor (Pixelgrafik in public/cursor/) ----------------------------
+   Pfeil überall, Hand auf allem, was man anklicken kann. Die @2x-Bilder sind
+   für scharfe Bildschirme. Fällt das Bild aus, nimmt der Browser seinen Cursor. */
+html {
+  cursor: url('/cursor/pfeil.png') 0 0, auto;
+  cursor: image-set(url('/cursor/pfeil.png') 1x, url('/cursor/pfeil@2x.png') 2x) 0 0, auto;
+}
+
+a,
+button,
+summary,
+label,
+[role='button'] {
+  cursor: url('/cursor/hand.png') 5 0, pointer;
+  cursor: image-set(url('/cursor/hand.png') 1x, url('/cursor/hand@2x.png') 2x) 5 0, pointer;
+}
+
 main {
   flex: 1;
 }

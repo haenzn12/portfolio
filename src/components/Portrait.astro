@@ -15,19 +15,23 @@ import { Image } from 'astro:assets';
 interface Props {
   bild?: ImageMetadata;
   alt?: string;
+  /** Text auf dem Platzhalter, solange kein Foto da ist */
+  platzhalterText?: string;
 }
 
-const { bild, alt = '' } = Astro.props;
+const { bild, alt = '', platzhalterText = 'Platzhalter: Foto kommt hier hin' } = Astro.props;
 ---
 
 <figure class="portrait">
+  {/* Nur in der Markdown-Ansicht sichtbar */}
+  {bild && <span class="md-nur" aria-hidden="true">![{alt}](portrait.jpg)</span>}
   {
     bild ? (
       <Image src={bild} alt={alt} widths={[400, 760]} sizes="(max-width: 860px) 240px, 380px" loading="eager" />
     ) : (
       <>
         <div class="silhouette" aria-hidden="true" />
-        <span class="platzhalter-label">Platzhalter: Foto kommt hier hin</span>
+        <span class="platzhalter-label">{platzhalterText}</span>
       </>
     )
   }
@@ -50,6 +54,7 @@ const { bild, alt = '' } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 30%;
     filter: grayscale(1) contrast(1.35) brightness(1.05);
   }
 

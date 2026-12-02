@@ -1,0 +1,65 @@
+---
+/**
+ * „Wie ich mit KI arbeite“
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TodoHinweis from '../components/TodoHinweis.astro';
+import type { Sprache } from '../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = {
+  de: {
+    titel: 'Wie ich mit KI arbeite',
+    beschreibung: 'Wie Hannah Zobel KI im Designprozess einsetzt. (Platzhalter)',
+    einleitung: 'Platzhalter: Einleitung, welche Rolle KI in meiner Arbeit spielt.',
+    hinweis: 'Platzhalter',
+    abschnitte: [
+      {
+        titel: 'Diese Website als Beispiel',
+        text: 'Wie diese Website mit KI-Unterstützung entstanden ist: Vorgehen, Werkzeuge, was ich selbst entschieden habe.',
+      },
+      {
+        titel: 'Mein KI-Workflow',
+        text: 'In welchen Phasen des Designprozesses ich KI einsetze und wo bewusst nicht.',
+      },
+      { titel: 'Highlights', text: 'Konkrete Beispiele und Ergebnisse.' },
+    ],
+  },
+  en: {
+    titel: 'How I work with AI',
+    beschreibung: 'How Hannah Zobel uses AI in the design process. (Placeholder)',
+    einleitung: 'Placeholder: Introduction on the role AI plays in my work.',
+    hinweis: 'Placeholder',
+    abschnitte: [
+      {
+        titel: 'This website as an example',
+        text: 'How this website was created with AI support: approach, tools, what I decided myself.',
+      },
+      {
+        titel: 'My AI workflow',
+        text: 'In which phases of the design process I use AI, and where I deliberately don’t.',
+      },
+      { titel: 'Highlights', text: 'Concrete examples and results.' },
+    ],
+  },
+}[sprache];
+---
+
+<BaseLayout sprache={sprache} seite="ki" title={t.titel} description={t.beschreibung}>
+  <div class="container section prose">
+    <h1>{t.titel}</h1>
+    <p class="lead">{t.einleitung}</p>
+    {
+      t.abschnitte.map((a) => (
+        <>
+          <h2>{a.titel}</h2>
+          <TodoHinweis titel={t.hinweis}>{a.text}</TodoHinweis>
+        </>
+      ))
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+/**
+ * Datenschutzerklärung
+ * ACHTUNG: Rechtlich erforderlich, bevor die Seite öffentlich online geht.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TodoHinweis from '../components/TodoHinweis.astro';
+import type { Sprache } from '../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = {
+  de: {
+    titel: 'Datenschutzerklärung',
+    beschreibung: 'Datenschutzerklärung der Website von Hannah Zobel.',
+    hinweis: 'TODO – vor Veröffentlichung ausfüllen',
+    text: 'Hier fehlt noch die Datenschutzerklärung (u. a. Verantwortliche Stelle, Hosting bei Vercel, Server-Logfiles). Die Website nutzt derzeit keine Cookies, kein Tracking und keine externen Schriftarten oder CDNs. Die gewählte Ansicht (Markdown) wird nur lokal im Browser gespeichert.',
+  },
+  en: {
+    titel: 'Privacy policy',
+    beschreibung: 'Privacy policy of Hannah Zobel’s website.',
+    hinweis: 'TODO – fill in before publishing',
+    text: 'The privacy policy is still missing here (including controller, hosting at Vercel, server log files). The website currently uses no cookies, no tracking and no external fonts or CDNs. The selected view (Markdown) is only stored locally in the browser.',
+  },
+}[sprache];
+---
+
+<BaseLayout sprache={sprache} seite="datenschutz" title={t.titel} description={t.beschreibung}>
+  <div class="container section prose">
+    <h1>{t.titel}</h1>
+    <TodoHinweis titel={t.hinweis}>{t.text}</TodoHinweis>
+  </div>
+</BaseLayout>

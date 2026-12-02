@@ -1,0 +1,44 @@
+---
+/**
+ * Übersicht aller Case Studies, sortiert nach "reihenfolge".
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseGrid from '../components/CaseGrid.astro';
+import { ladeCaseStudies } from '../i18n/caseStudies';
+import type { Sprache } from '../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const alle = await ladeCaseStudies(sprache);
+const t = {
+  de: {
+    titel: 'Arbeiten',
+    beschreibung: 'Übersicht aller Case Studies von Hannah Zobel. (Platzhalter)',
+    einleitung: 'Platzhalter: Kurze Einleitung zu den Projekten.',
+  },
+  en: {
+    titel: 'Work',
+    beschreibung: 'Overview of all case studies by Hannah Zobel. (Placeholder)',
+    einleitung: 'Placeholder: Short introduction to the projects.',
+  },
+}[sprache];
+---
+
+<BaseLayout sprache={sprache} seite="arbeiten" title={t.titel} description={t.beschreibung}>
+  <div class="container section">
+    <header class="seitenkopf">
+      <h1>{t.titel}</h1>
+      <p class="lead prose">{t.einleitung}</p>
+    </header>
+    <CaseGrid sprache={sprache} eintraege={alle} ebene="h2" />
+  </div>
+</BaseLayout>
+
+<style>
+  .seitenkopf {
+    margin-bottom: var(--space-7);
+  }
+</style>

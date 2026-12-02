@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Markdown-Ansicht („MD“ im Umschalter)
+   --------------------------------------------------------------------------
+   Zeigt die Seite so, als wäre sie ihr eigener Markdown-Quelltext:
+   # Überschriften, [Links](url), **fett**, - Listen, > Zitate.
+   Aktiv, wenn <html> die Klasse "md-ansicht" hat. Die Navigation oben bleibt
+   unverändert, damit man jederzeit zurückschalten kann.
+
+   Bewusste Ausnahme von der Regel „lange Texte nie in Mono“: Die Ansicht
+   wird nur auf eigenen Wunsch eingeschaltet.
+   ========================================================================== */
+
+/* Elemente, die nur in der Markdown-Ansicht erscheinen */
+.md-nur {
+  display: none;
+}
+
+html.md-ansicht .md-nur {
+  display: block !important;
+}
+
+/* Keine Papierkörnung, schlichter Editor-Look */
+html.md-ansicht body::after {
+  display: none;
+}
+
+/* --- Alles auf Text zurücksetzen ----------------------------------------- */
+html.md-ansicht :is(main, .site-footer) * {
+  font-family: var(--font-mono) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.7 !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  color: var(--farbe-tanne) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+/* Layout auflösen: alles untereinander wie in einer Textdatei */
+html.md-ansicht
+  :is(main, .site-footer)
+  :is(div, section, header, article, nav, figure, figcaption, ul, ol, li, dl, p, pre, blockquote, h1, h2, h3) {
+  display: block !important;
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  place-items: normal !important;
+  place-content: normal !important;
+  place-self: auto !important;
+}
+
+html.md-ansicht main {
+  width: 100%;
+  max-width: calc(46rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-7) var(--gutter) var(--space-8);
+}
+
+html.md-ansicht .site-footer {
+  width: 100%;
+  max-width: calc(46rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-6);
+  border: 0;
+  background: transparent;
+}
+
+html.md-ansicht .site-footer::before {
+  content: '---';
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  margin-bottom: 1.25em;
+}
+
+/* Abstände zwischen Blöcken */
+html.md-ansicht :is(main, .site-footer) :is(p, ul, ol, pre, blockquote, dl, h1, h2, h3, .platzhalter, .md-nur) {
+  margin: 0 0 1.25em !important;
+}
+
+html.md-ansicht :is(main, .site-footer) :is(ul, ol) :is(ul, ol) {
+  margin: 0 0 0 2ch !important;
+}
+
+/* Pseudo-Elemente der Gestaltung neutralisieren, bevor Markdown-Zeichen kommen */
+html.md-ansicht :is(main, .site-footer) :is(li, h1, h2, h3, a, strong, b, blockquote, dt, dl, section)::before,
+html.md-ansicht :is(main, .site-footer) :is(li, h1, h2, h3, a, strong, b, blockquote, dt, dl, section)::after {
+  position: static !important;
+  inset: auto !important;
+  display: inline !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  border: 0 !important;
+  color: var(--color-text-muted) !important;
+  font: inherit !important;
+}
+
+/* Dekoration ausblenden: Laufband, Polaroids, Karten-Visuals, Fotoeffekte */
+html.md-ansicht main [aria-hidden='true']:not(.md-nur),
+html.md-ansicht main .portrait > :not(.md-nur),
+html.md-ansicht main .portrait::before,
+html.md-ansicht main .portrait::after {
+  display: none !important;
+}
+
+/* --- Markdown-Zeichen ---------------------------------------------------- */
+html.md-ansicht :is(main, .site-footer) :is(h1, h2, h3) {
+  font-weight: 700 !important;
+}
+
+html.md-ansicht :is(main, .site-footer) h1::before {
+  content: '# ' !important;
+}
+
+html.md-ansicht :is(main, .site-footer) h2::before {
+  content: '## ' !important;
+}
+
+html.md-ansicht :is(main, .site-footer) h3::before {
+  content: '### ' !important;
+}
+
+html.md-ansicht :is(main, .site-footer) :is(h1, h2, h3)::after {
+  content: none !important;
+}
+
+/* [Linktext](adresse) */
+html.md-ansicht :is(main, .site-footer) a {
+  display: inline !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html.md-ansicht :is(main, .site-footer) a::before {
+  content: '[' !important;
+}
+
+html.md-ansicht :is(main, .site-footer) a::after {
+  content: '](' attr(href) ')' !important;
+  word-break: break-all;
+}
+
+html.md-ansicht :is(main, .site-footer) a:hover {
+  text-decoration: underline !important;
+}
+
+/* Buttons stehen je in einer eigenen Zeile */
+html.md-ansicht main :is(.btns, .mehr, .alle) > a,
+html.md-ansicht main .btn {
+  display: table !important;
+}
+
+/* **fett** */
+html.md-ansicht :is(main, .site-footer) :is(strong, b) {
+  font-weight: 700 !important;
+}
+
+html.md-ansicht :is(main, .site-footer) :is(strong, b)::before,
+html.md-ansicht :is(main, .site-footer) :is(strong, b)::after {
+  content: '**' !important;
+}
+
+/* - Listen und 1. nummerierte Listen */
+html.md-ansicht :is(main, .site-footer) ul > li::before {
+  content: '- ' !important;
+}
+
+html.md-ansicht :is(main, .site-footer) ol {
+  counter-reset: md-liste;
+}
+
+html.md-ansicht :is(main, .site-footer) ol > li {
+  counter-increment: md-liste;
+}
+
+html.md-ansicht :is(main, .site-footer) ol > li::before {
+  content: counter(md-liste) '. ' !important;
+}
+
+/* Listen, die nur Layout sind (Karten-Raster, KI-Schritte): ohne Zeichen */
+html.md-ansicht main :is(.cases, .ki-grid) > li::before {
+  content: none !important;
+}
+
+/* Labels vor den Stationen von „Mein Weg“ in derselben Zeile */
+html.md-ansicht main .pfad .label {
+  display: inline !important;
+}
+
+html.md-ansicht main .pfad .label::after {
+  content: ' · ';
+}
+
+/* Textmarker ohne Innenabstand */
+html.md-ansicht main .hl {
+  padding: 0 !important;
+}
+
+/* > Zitate und Platzhalter-Hinweise */
+html.md-ansicht :is(main, .site-footer) :is(blockquote, .platzhalter)::before {
+  content: '> ' !important;
+  display: inline !important;
+}
+
+html.md-ansicht :is(main, .site-footer) blockquote > p {
+  display: inline !important;
+}
+
+/* Eckdaten einer Case Study als Frontmatter: --- firma: Evergreen --- */
+html.md-ansicht main dl::before,
+html.md-ansicht main dl::after {
+  content: '---' !important;
+  display: block !important;
+}
+
+html.md-ansicht main :is(dt, dd) {
+  display: inline !important;
+  margin: 0 !important;
+}
+
+html.md-ansicht main dt::after {
+  content: ': ' !important;
+}
+
+/* Trennlinie zwischen den Abschnitten der Startseite */
+html.md-ansicht main > section + section::before {
+  content: '---' !important;
+  display: block !important;
+  margin: 0 0 1.25em !important;
+}
+
+/* Codeblock (Arbeitsprotokoll) */
+html.md-ansicht main pre {
+  white-space: pre-wrap !important;
+}
+
+html.md-ansicht main pre::before,
+html.md-ansicht main pre::after {
+  content: '```';
+  display: block;
+}
+
+/* Bilder als ![Alt-Text](datei) – das Bild selbst ausblenden */
+html.md-ansicht main img {
+  display: none !important;
+}
+
+/* Fokus bleibt sichtbar */
+html.md-ansicht :is(main, .site-footer) :focus-visible {
+  outline: 2px solid var(--farbe-beere) !important;
+  outline-offset: 2px !important;
+}
+
+/* Ganze Karte klickbar: in der Markdown-Ansicht nicht nötig */
+html.md-ansicht main .case:focus-within {
+  outline: none !important;
+}

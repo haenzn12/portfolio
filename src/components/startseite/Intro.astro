@@ -3,17 +3,25 @@
  * Intro: „Hi, ich bin Hannah“ mit kurzem Text, Buttons und zwei Polaroids.
  */
 import Polaroid from '../Polaroid.astro';
-import { intro } from '../../data/startseite';
+import { startseite } from '../../data/startseite';
+import { url, type Sprache } from '../../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const intro = startseite[sprache].intro;
 ---
 
 <section class="container intro" aria-labelledby="intro-titel">
-  <h2 id="intro-titel" class="reveal">Hi, ich<br />bin Hannah</h2>
+  <h2 id="intro-titel" class="reveal">{intro.titel[0]}<br />{intro.titel[1]}</h2>
   <div class="reveal">
-    <span class="label">Platzhalter-Text</span>
+    <span class="label">{intro.label}</span>
     <p>{intro.text}</p>
     <div class="btns">
-      <a class="btn" href="#arbeiten">Meine Arbeiten →</a>
-      <a class="btn btn--ghost" href="/lebenslauf/">Lebenslauf</a>
+      <a class="btn" href="#arbeiten">{intro.buttonArbeiten}</a>
+      <a class="btn btn--ghost" href={url('lebenslauf', sprache)}>{intro.buttonLebenslauf}</a>
     </div>
     <div class="polas" aria-hidden="true">
       {intro.polaroids.map((p) => <Polaroid {...p} />)}

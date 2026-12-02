@@ -1,14 +1,19 @@
 ---
 /**
- * Fehlerseite, wenn eine Adresse nicht existiert.
+ * Fehlerseite, wenn eine Adresse nicht existiert (zweisprachig).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Seite nicht gefunden" description="Diese Seite existiert nicht." noindex>
+<BaseLayout sprache="de" title="Seite nicht gefunden" description="Diese Seite existiert nicht." noindex>
   <div class="container section prose">
     <h1>Seite nicht gefunden</h1>
     <p class="lead">Diese Seite gibt es leider nicht (mehr).</p>
     <p><a href="/">Zur Startseite</a> oder <a href="/arbeiten/">zu meinen Arbeiten</a>.</p>
+
+    <div lang="en">
+      <h2>Page not found</h2>
+      <p>This page doesn’t exist (anymore). <a href="/en/">Go to the homepage</a> or <a href="/en/work/">see my work</a>.</p>
+    </div>
   </div>
 </BaseLayout>

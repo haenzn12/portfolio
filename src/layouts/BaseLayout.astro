@@ -1,10 +1,11 @@
 ---
 /**
  * Grundlayout für ALLE Seiten.
- * Enthält: <head> mit SEO-Tags, Skip-Link, Header, Hauptbereich, Footer.
+ * Enthält: <head> mit SEO-Tags und Sprachversionen, Skip-Link, Header,
+ * Hauptbereich, Footer, Einblenden beim Scrollen.
  *
  * Verwendung in einer Seite:
- *   <BaseLayout title="Arbeiten" description="…"> Inhalt </BaseLayout>
+ *   <BaseLayout sprache="de" seite="arbeiten" title="Arbeiten" description="…"> Inhalt </BaseLayout>
  */
 // Schriften selbst gehostet (DSGVO): Dateien kommen aus node_modules und
 // werden beim Build mit ausgeliefert. Keine Verbindung zu Google.
@@ -17,11 +18,18 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
+import '../styles/md-ansicht.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { sprachen, ui, url, type Seite, type Sprache } from '../i18n/sprachen';
 
 interface Props {
+  sprache: Sprache;
+  /** Welche Seite das ist (für Navigation und Sprachumschalter). Leer = 404. */
+  seite?: Seite;
+  /** Nur bei Case-Study-Detailseiten: Teil der URL */
+  slug?: string;
   /** Seitentitel. Wird zu "{title} – Hannah Zobel". Weglassen = Startseite. */
   title?: string;
   /** Meta-Description für Suchmaschinen und Link-Vorschauen */
@@ -32,14 +40,21 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description = site.beschreibung, ogType = 'website', noindex = false } = Astro.props;
+const { sprache, seite, slug, title, ogType = 'website', noindex = false } = Astro.props;
+const t = ui[sprache];
+const description = Astro.props.description ?? t.beschreibung;
 
-const fullTitle = title ? `${title} – ${site.name}` : `${site.name} – ${site.rolle}`;
+const fullTitle = title ? `${title} – ${site.name}` : `${site.name} – ${t.rolle}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Dieselbe Seite in allen Sprachen (für Umschalter und Suchmaschinen)
+const alternativen = Object.fromEntries(
+  sprachen.map((s) => [s, seite ? url(seite, s, slug) : url('start', s)]),
+) as Record<Sprache, string>;
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang={sprache}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,25 +64,43 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {noindex && <meta name="robots" content="noindex" />}
 
+    <!-- Sprachversionen dieser Seite -->
+    {
+      seite &&
+        sprachen.map((s) => (
+          <link rel="alternate" hreflang={s} href={new URL(alternativen[s], Astro.site)} />
+        ))
+    }
+    {seite && <link rel="alternate" hreflang="x-default" href={new URL(alternativen.de, Astro.site)} />}
+
     <!-- Open Graph (Link-Vorschau z. B. auf LinkedIn) -->
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={site.locale} />
+    <meta property="og:locale" content={t.locale} />
     <!-- TODO: og:image ergänzen, sobald ein Vorschaubild existiert -->
 
-    <!-- Markiert, dass JavaScript verfügbar ist (für das mobile Menü). -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!--
+      Markiert, dass JavaScript verfügbar ist (für Menü und Einblenden), und
+      schaltet die Markdown-Ansicht sofort ein, wenn sie gewählt war
+      (vor dem ersten Zeichnen, damit nichts flackert).
+    -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('ansicht') === 'md') document.documentElement.classList.add('md-ansicht');
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-    <Header />
+    <a class="skip-link" href="#inhalt">{t.skipLink}</a>
+    <Header sprache={sprache} seite={seite} alternativen={alternativen} />
     <main id="inhalt" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer sprache={sprache} />
 
     <script>
       // Einblenden beim Scrollen: Elemente mit class="reveal" werden sichtbar,

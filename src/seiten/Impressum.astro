@@ -1,0 +1,38 @@
+---
+/**
+ * Impressum
+ * ACHTUNG: Rechtlich erforderlich, bevor die Seite öffentlich online geht.
+ * Persönliche Angaben (Adresse etc.) NICHT ins Repository committen, bevor
+ * entschieden ist, wie sie veröffentlicht werden sollen.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TodoHinweis from '../components/TodoHinweis.astro';
+import type { Sprache } from '../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = {
+  de: {
+    titel: 'Impressum',
+    beschreibung: 'Impressum der Website von Hannah Zobel.',
+    hinweis: 'TODO – vor Veröffentlichung ausfüllen',
+    text: 'Hier fehlen noch die gesetzlich vorgeschriebenen Angaben (§ 5 DDG). Diese Seite ist ein Platzhalter und enthält bewusst keine Adresse oder Telefonnummer.',
+  },
+  en: {
+    titel: 'Legal notice',
+    beschreibung: 'Legal notice of Hannah Zobel’s website.',
+    hinweis: 'TODO – fill in before publishing',
+    text: 'The legally required information (§ 5 DDG) is still missing here. This page is a placeholder and deliberately contains no address or phone number.',
+  },
+}[sprache];
+---
+
+<BaseLayout sprache={sprache} seite="impressum" title={t.titel} description={t.beschreibung}>
+  <div class="container section prose">
+    <h1>{t.titel}</h1>
+    <TodoHinweis titel={t.hinweis}>{t.text}</TodoHinweis>
+  </div>
+</BaseLayout>

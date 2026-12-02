@@ -3,13 +3,21 @@
  * Dunkler KI-Abschnitt: drei Schritte und ein Auszug aus dem Arbeitsprotokoll.
  */
 import SectionHead from '../SectionHead.astro';
-import { ki } from '../../data/startseite';
+import { startseite } from '../../data/startseite';
+import { url, type Sprache } from '../../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const ki = startseite[sprache].ki;
 ---
 
 <section class="ki" id="ki" aria-labelledby="ki-titel">
   <div class="container">
     <SectionHead id="ki-titel" text={ki.text} ohneLinie>
-      Wie ich mit<br /><span class="hl">KI</span> arbeite
+      {ki.titel[0]}<br /><span class="hl">{ki.titel[1]}</span>{ki.titel[2] && ` ${ki.titel[2]}`}
     </SectionHead>
 
     <ol class="ki-grid" role="list">
@@ -25,13 +33,13 @@ import { ki } from '../../data/startseite';
     </ol>
 
     <figure class="terminal reveal">
-      <figcaption class="visually-hidden">Beispiel aus dem Arbeitsprotokoll</figcaption>
+      <figcaption class="visually-hidden">{ki.protokollLabel}</figcaption>
       <div class="leiste" aria-hidden="true"><i></i><i></i><i></i></div>
       <pre><span class="zeile kommentar">{ki.protokoll.kommentar}</span>{ki.protokoll.zeilen.map((z) => <span class="zeile"><span class="wer">{z.wer} ›</span> {z.text}</span>)}</pre>
     </figure>
 
     <div class="mehr">
-      <a class="btn btn--oliv" href="/ki/">Mehr zu meinem KI-Workflow →</a>
+      <a class="btn btn--oliv" href={url('ki', sprache)}>{ki.mehr}</a>
     </div>
   </div>
 </section>

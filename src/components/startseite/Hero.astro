@@ -5,19 +5,24 @@
  */
 import Portrait from '../Portrait.astro';
 import portraitFoto from '../../assets/portrait.jpg';
-import { heroZeilen } from '../../data/startseite';
+import { startseite } from '../../data/startseite';
 import { site } from '../../data/site';
+import { ui, type Sprache } from '../../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = ui[sprache];
 ---
 
 <section class="hero" aria-labelledby="hero-titel">
-  <h1 id="hero-titel" class="visually-hidden">{site.name}, {site.rolle}</h1>
+  <h1 id="hero-titel" class="visually-hidden">{site.name}, {t.rolle}</h1>
   <div class="hero-inner">
-    <Portrait
-      bild={portraitFoto}
-      alt="Hannah Zobel lächelt in die Kamera, Schwarzweißfoto vor einer Graffiti-Wand"
-    />
+    <Portrait bild={portraitFoto} alt={t.portraitAlt} platzhalterText={t.portraitPlatzhalter} />
     <ul class="zeilen" role="list">
-      {heroZeilen.map((zeile) => <li>{zeile}</li>)}
+      {startseite[sprache].heroZeilen.map((zeile) => <li>{zeile}</li>)}
     </ul>
   </div>
 </section>

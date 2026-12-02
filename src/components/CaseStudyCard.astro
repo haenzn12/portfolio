@@ -5,19 +5,22 @@
  * Anmerkungs-Labels (Feld "anmerkungen" im Frontmatter), unten Meta, Titel,
  * Kurzbeschreibung und Tags. Die ganze Karte ist klickbar.
  */
-import type { CollectionEntry } from 'astro:content';
+import type { CaseStudy } from '../i18n/caseStudies';
+import { ui, url, type Sprache } from '../i18n/sprachen';
 
 interface Props {
-  eintrag: CollectionEntry<'case-studies'>;
+  sprache: Sprache;
+  caseStudy: CaseStudy;
   /** Laufende Nummer, z. B. 1 → "01" */
   nummer: number;
   /** Überschriften-Ebene, damit die Gliederung der Seite stimmt */
   ebene?: 'h2' | 'h3';
 }
 
-const { eintrag, nummer, ebene = 'h3' } = Astro.props;
+const { sprache, caseStudy, nummer, ebene = 'h3' } = Astro.props;
 const { title, kurzbeschreibung, firma, zeitraum, rolle, tags, inArbeit, kartenfarbe, bildschirm, anmerkungen } =
-  eintrag.data;
+  caseStudy.daten;
+const t = ui[sprache].karte;
 const Heading = ebene;
 const nr = String(nummer).padStart(2, '0');
 // Farbe der Flächen im angedeuteten Screen: Kontrast zur Kartenfarbe
@@ -27,7 +30,7 @@ const fuellung = kartenfarbe === 'rosa' ? 'var(--farbe-oliv)' : 'var(--farbe-ros
 <article class="case">
   <div class:list={['visual', `visual--${kartenfarbe}`]} aria-hidden="true">
     <span class="num">{nr}</span>
-    {inArbeit && <span class="soon">Case Study folgt</span>}
+    {inArbeit && <span class="soon">{t.folgt}</span>}
     {
       bildschirm === 'breit' ? (
         <div class="screen screen--breit" style={`--fill: ${fuellung}`}>
@@ -56,15 +59,15 @@ const fuellung = kartenfarbe === 'rosa' ? 'var(--farbe-oliv)' : 'var(--farbe-ros
       {firma} · {zeitraum} · {rolle}
     </p>
     <Heading class="titel">
-      <a href={`/arbeiten/${eintrag.id}/`}>
+      <a href={url('arbeiten', sprache, caseStudy.slug)}>
         {title}
-        {inArbeit && <span class="visually-hidden"> (Case Study folgt)</span>}
+        {inArbeit && <span class="visually-hidden"> ({t.folgt})</span>}
       </a>
     </Heading>
     <p class="text">{kurzbeschreibung}</p>
     {
       tags.length > 0 && (
-        <ul class="tags" aria-label="Schlagworte">
+        <ul class="tags" aria-label={t.schlagworte}>
           {tags.map((tag) => (
             <li>{tag}</li>
           ))}

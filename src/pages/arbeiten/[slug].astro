@@ -1,118 +1,22 @@
 ---
 /**
- * Detailseite einer Case Study ( /arbeiten/<dateiname>/ )
- * Für jede Datei in src/content/case-studies/ wird automatisch eine Seite erzeugt.
+ * Detailseite einer Case Study. Für jede Datei in
+ * src/content/case-studies/de/ wird automatisch eine Seite erzeugt.
+ * Inhalt und Gestaltung: src/seiten/CaseStudy.astro
  */
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudySeite from '../../seiten/CaseStudy.astro';
+import { ladeCaseStudies, type CaseStudy } from '../../i18n/caseStudies';
 
 export async function getStaticPaths() {
-  const eintraege = await getCollection('case-studies');
-  return eintraege.map((eintrag) => ({
-    params: { slug: eintrag.id },
-    props: { eintrag },
-  }));
+  const alle = await ladeCaseStudies('de');
+  return alle.map((caseStudy) => ({ params: { slug: caseStudy.slug }, props: { caseStudy } }));
 }
 
 interface Props {
-  eintrag: CollectionEntry<'case-studies'>;
+  caseStudy: CaseStudy;
 }
 
-const { eintrag } = Astro.props;
-const { title, kurzbeschreibung, firma, zeitraum, rolle, team, tags, cover, coverAlt } = eintrag.data;
-const { Content } = await render(eintrag);
+const { caseStudy } = Astro.props;
 ---
 
-<BaseLayout title={title} description={kurzbeschreibung} ogType="article">
-  <article class="container section">
-    <p class="zurueck"><a href="/arbeiten/">← Alle Arbeiten</a></p>
-    <header class="prose">
-      <h1>{title}</h1>
-      <p class="lead">{kurzbeschreibung}</p>
-    </header>
-
-    <dl class="fakten">
-      <div><dt>Firma</dt><dd>{firma}</dd></div>
-      <div><dt>Zeitraum</dt><dd>{zeitraum}</dd></div>
-      <div><dt>Rolle</dt><dd>{rolle}</dd></div>
-      <div><dt>Team</dt><dd>{team}</dd></div>
-    </dl>
-
-    {
-      tags.length > 0 && (
-        <ul class="tags" aria-label="Schlagworte">
-          {tags.map((tag) => (
-            <li>{tag}</li>
-          ))}
-        </ul>
-      )
-    }
-
-    {cover && <Image class="cover" src={cover} alt={coverAlt ?? ''} />}
-
-    <div class="prose inhalt">
-      <Content />
-    </div>
-  </article>
-</BaseLayout>
-
-<style>
-  /* Case Studies: bewusst ruhig und gut lesbar (Archivo, ca. 70 Zeichen). */
-  .zurueck {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    margin-bottom: var(--space-6);
-  }
-
-  header h1 {
-    font-size: var(--font-size-2xl);
-  }
-
-  .fakten {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: var(--space-4);
-    max-width: var(--prose-width);
-    margin: var(--space-6) 0 var(--space-5);
-    padding: var(--space-5);
-    background: var(--color-surface);
-    border: var(--line);
-    border-radius: var(--radius-md);
-  }
-
-  .fakten dt {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    letter-spacing: var(--letter-spacing-label);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  .fakten dd {
-    margin: 0;
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .cover {
-    margin-block: var(--space-6);
-    border: var(--line);
-    border-radius: var(--radius-md);
-  }
-
-  .inhalt {
-    margin-top: var(--space-7);
-    font-size: 1.125rem;
-    line-height: var(--line-height-prose);
-  }
-
-  .inhalt :global(h2) {
-    font-size: var(--font-size-lg);
-    margin-top: var(--space-7);
-  }
-
-  .inhalt :global(img) {
-    border: var(--line);
-    border-radius: var(--radius-md);
-  }
-</style>
+<CaseStudySeite sprache="de" caseStudy={caseStudy} />

@@ -4,7 +4,15 @@
  */
 import SectionHead from '../SectionHead.astro';
 import Polaroid from '../Polaroid.astro';
-import { weg } from '../../data/startseite';
+import { startseite } from '../../data/startseite';
+import { url, type Sprache } from '../../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const weg = startseite[sprache].weg;
 
 // Positionen der drei Polaroids im Stapel (aus dem Entwurf)
 const positionen = ['left: 2%; top: 8%', 'left: 34%; top: 0', 'left: 18%; top: 30%'];
@@ -12,7 +20,7 @@ const positionen = ['left: 2%; top: 8%', 'left: 34%; top: 0', 'left: 18%; top: 3
 
 <section id="ueber" aria-labelledby="weg-titel">
   <div class="container">
-    <SectionHead id="weg-titel" text={weg.text}>Mein Weg</SectionHead>
+    <SectionHead id="weg-titel" text={weg.text}>{weg.titel}</SectionHead>
     <div class="about">
       <div class="stapel reveal" aria-hidden="true">
         {weg.polaroids.map((p, i) => <Polaroid {...p} class="im-stapel" style={positionen[i % positionen.length]} />)}
@@ -30,7 +38,7 @@ const positionen = ['left: 2%; top: 8%', 'left: 34%; top: 0', 'left: 18%; top: 3
           }
         </ol>
         <p>{weg.freizeit}</p>
-        <a class="btn btn--ghost" href="/ueber-mich/">Mehr über mich →</a>
+        <a class="btn btn--ghost" href={url('ueberMich', sprache)}>{weg.mehr}</a>
       </div>
     </div>
   </div>

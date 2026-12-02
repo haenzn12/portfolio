@@ -1,0 +1,115 @@
+---
+/**
+ * Umschalter DE · EN · MD
+ * - DE / EN: Links zur selben Seite in der anderen Sprache.
+ * - MD: schaltet die Markdown-Ansicht ein/aus (aria-pressed). Die Wahl wird
+ *   im Browser gemerkt (localStorage) und gilt für alle Seiten.
+ */
+import { sprachen, ui, type Sprache } from '../i18n/sprachen';
+
+interface Props {
+  sprache: Sprache;
+  alternativen: Record<Sprache, string>;
+}
+
+const { sprache, alternativen } = Astro.props;
+const t = ui[sprache].sprachwahl;
+---
+
+<div class="sprachwahl" role="group" aria-label={t.label}>
+  {
+    sprachen.map((s) => (
+      <a
+        href={alternativen[s]}
+        hreflang={s}
+        lang={s}
+        aria-label={`${s.toUpperCase()} – ${ui[s].name}`}
+        aria-current={s === sprache ? 'true' : undefined}
+      >
+        {s.toUpperCase()}
+      </a>
+    ))
+  }
+  <button class="md-schalter" type="button" aria-pressed="false" aria-label={t.mdLabel} title={t.mdLabel}>
+    MD
+  </button>
+</div>
+
+<script>
+  // MD-Ansicht umschalten und merken
+  const schalter = document.querySelector<HTMLButtonElement>('.md-schalter');
+  if (schalter) {
+    const wurzel = document.documentElement;
+    const anzeigen = () => schalter.setAttribute('aria-pressed', String(wurzel.classList.contains('md-ansicht')));
+    anzeigen();
+    schalter.addEventListener('click', () => {
+      const an = wurzel.classList.toggle('md-ansicht');
+      try {
+        if (an) localStorage.setItem('ansicht', 'md');
+        else localStorage.removeItem('ansicht');
+      } catch {
+        // Speichern nicht möglich (z. B. privater Modus): gilt dann nur für diese Seite
+      }
+      anzeigen();
+    });
+  }
+</script>
+
+<style>
+  .sprachwahl {
+    display: flex;
+    border-left: var(--line);
+  }
+
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.875rem;
+    min-height: var(--nav-height);
+    padding: 0 10px;
+    margin: 0;
+    color: var(--farbe-tanne);
+    background: transparent;
+    border: 0;
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--easing);
+  }
+
+  a + a,
+  button {
+    border-left: var(--line);
+  }
+
+  a:hover,
+  button:hover,
+  a[aria-current='true'] {
+    background: var(--farbe-papier);
+  }
+
+  a[aria-current='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--farbe-tanne);
+    color: var(--farbe-papier);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline-offset: -5px;
+  }
+
+  button[aria-pressed='true']:focus-visible {
+    outline-color: var(--farbe-rosa);
+  }
+</style>

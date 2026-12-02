@@ -1,9 +1,14 @@
 /**
  * Definition der Content Collections.
  * ---------------------------------------------------------------------------
- * "case-studies": jede Markdown-/MDX-Datei in src/content/case-studies/
- * wird zu einer Case Study. Der Dateiname wird zur URL:
- *   src/content/case-studies/musterdepot.md  →  /arbeiten/musterdepot/
+ * "case-studies": jede Markdown-/MDX-Datei wird zu einer Case Study.
+ *   Deutsch:  src/content/case-studies/de/musterdepot.md → /arbeiten/musterdepot/
+ *   Englisch: src/content/case-studies/en/musterdepot.md → /en/work/musterdepot/
+ * Beide Sprachfassungen haben denselben Dateinamen.
+ *
+ * Die LAYOUT-Felder (reihenfolge, featured, inArbeit, kartenfarbe, bildschirm,
+ * cover) werden nur in der DEUTSCHEN Datei gepflegt und gelten für beide
+ * Sprachen. In der englischen Datei stehen nur die Texte.
  *
  * Das Schema unten prüft beim Build, ob alle Pflichtfelder im Kopfbereich
  * (Frontmatter) einer Datei vorhanden und korrekt sind.
@@ -28,19 +33,19 @@ const caseStudies = defineCollection({
       /** Team-Zusammensetzung, z. B. "1 PM, 3 Devs" */
       team: z.string(),
       tags: z.array(z.string()).default([]),
-      /** Optionales Titelbild (Pfad relativ zur Markdown-Datei) */
+      /** Layout (nur DE): optionales Titelbild (Pfad relativ zur Markdown-Datei) */
       cover: image().optional(),
       coverAlt: z.string().optional(),
-      /** Sortierung: kleinere Zahl = weiter oben */
-      reihenfolge: z.number().int(),
-      /** true = erscheint auf der Startseite */
-      featured: z.boolean().default(false),
-      /** true = Karte zeigt das Schild „Case Study folgt“ */
-      inArbeit: z.boolean().default(false),
-      /** Hintergrundfarbe der Vorschau-Karte */
-      kartenfarbe: z.enum(['rosa', 'oliv', 'salbei', 'sand']).default('rosa'),
-      /** Form des angedeuteten Screens: "hoch" = App, "breit" = Web/Desktop */
-      bildschirm: z.enum(['hoch', 'breit']).default('hoch'),
+      /** Layout (nur DE): Sortierung, kleinere Zahl = weiter oben */
+      reihenfolge: z.number().int().optional(),
+      /** Layout (nur DE): true = erscheint auf der Startseite */
+      featured: z.boolean().optional(),
+      /** Layout (nur DE): true = Karte zeigt das Schild „Case Study folgt“ */
+      inArbeit: z.boolean().optional(),
+      /** Layout (nur DE): Hintergrundfarbe der Vorschau-Karte */
+      kartenfarbe: z.enum(['rosa', 'oliv', 'salbei', 'sand']).optional(),
+      /** Layout (nur DE): Form des Screens, "hoch" = App, "breit" = Web/Desktop */
+      bildschirm: z.enum(['hoch', 'breit']).optional(),
       /**
        * Optionale Anmerkungs-Labels auf der Vorschau-Karte (max. 3),
        * z. B. { text: 'Usability-Test', position: 'unten-links' }

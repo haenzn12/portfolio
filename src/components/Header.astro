@@ -1,29 +1,43 @@
 ---
 /**
- * Kopfbereich: rosa Kasten-Navigation mit 5 gleich breiten Feldern.
+ * Kopfbereich: rosa Kasten-Navigation mit 5 gleich breiten Feldern,
+ * rechts daneben der Umschalter DE · EN · MD.
  * - Bleibt beim Scrollen oben kleben (sticky).
  * - Aktiver Menüpunkt wird mit aria-current="page" markiert und hell hinterlegt.
  * - Auf dem Handy klappt das Menü über einen Button auf (aria-expanded).
  *   Ohne JavaScript bleibt die Navigation einfach sichtbar.
  */
-import { navigation } from '../data/site';
+import { navigation, ui, type Seite, type Sprache } from '../i18n/sprachen';
+import Sprachwahl from './Sprachwahl.astro';
 
-const pfad = Astro.url.pathname;
-const istAktiv = (href: string) =>
-  !href.includes('#') && (pfad === href || pfad.startsWith(href) || `${pfad}/` === href);
+interface Props {
+  sprache: Sprache;
+  seite?: Seite;
+  alternativen: Record<Sprache, string>;
+}
+
+const { sprache, seite, alternativen } = Astro.props;
+const t = ui[sprache].nav;
 ---
 
 <header class="site-header">
-  <nav aria-label="Hauptnavigation">
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue">
-      <span>Menü</span>
+  <nav aria-label={t.label}>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="hauptmenue"
+      data-text-auf={t.menue}
+      data-text-zu={t.schliessen}
+    >
+      <span class="menu-text">{t.menue}</span>
       <span class="menu-icon" aria-hidden="true"><span></span></span>
     </button>
     <ul id="hauptmenue" class="nav-list">
       {
-        navigation.map((item) => (
+        navigation(sprache).map((item) => (
           <li>
-            <a href={item.href} aria-current={istAktiv(item.href) ? 'page' : undefined}>
+            <a href={item.href} aria-current={item.seite === seite ? 'page' : undefined}>
               {item.label}
             </a>
           </li>
@@ -31,6 +45,7 @@ const istAktiv = (href: string) =>
       }
     </ul>
   </nav>
+  <Sprachwahl sprache={sprache} alternativen={alternativen} />
 </header>
 
 <script>
@@ -39,10 +54,11 @@ const istAktiv = (href: string) =>
   const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const liste = document.getElementById('hauptmenue');
   if (button && liste) {
+    const text = button.querySelector('.menu-text')!;
     const istOffen = () => button.getAttribute('aria-expanded') === 'true';
     const setOpen = (open: boolean) => {
       button.setAttribute('aria-expanded', String(open));
-      button.querySelector('span')!.textContent = open ? 'Schließen' : 'Menü';
+      text.textContent = (open ? button.dataset.textZu : button.dataset.textAuf) ?? '';
     };
     button.addEventListener('click', () => setOpen(!istOffen()));
     liste.addEventListener('click', (event) => {
@@ -62,6 +78,8 @@ const istAktiv = (href: string) =>
     position: sticky;
     top: 0;
     z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr auto;
     background: var(--farbe-rosa);
     border-bottom: var(--line);
   }
@@ -78,6 +96,7 @@ const istAktiv = (href: string) =>
     border-right: var(--line);
   }
 
+  /* Rechts schließt der Sprachumschalter mit eigener Linie an */
   .nav-list li:last-child {
     border-right: 0;
   }
@@ -169,10 +188,11 @@ const istAktiv = (href: string) =>
     transform: translateY(-6px) rotate(-45deg);
   }
 
-  /* --- Mobil: Felder untereinander, mit JavaScript eingeklappt --- */
+  /* --- Mobil: Felder untereinander, mit JavaScript als Aufklapp-Menü --- */
   @media (max-width: 51.25rem) {
     .nav-list {
       grid-template-columns: 1fr;
+      grid-column: 1 / -1;
     }
 
     .nav-list li {
@@ -192,9 +212,15 @@ const istAktiv = (href: string) =>
       display: flex;
     }
 
+    /* Menü klappt unter der Leiste über den Inhalt auf */
     :global(.js) .nav-list {
       display: none;
-      border-top: var(--line);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--farbe-rosa);
+      border-block: var(--line);
     }
 
     :global(.js) .menu-toggle[aria-expanded='true'] + .nav-list {

@@ -1,27 +1,6 @@
 ---
-/**
- * Übersicht aller Case Studies ( /arbeiten/ )
- * Sortiert nach dem Feld "reihenfolge".
- */
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import CaseGrid from '../../components/CaseGrid.astro';
-
-const alle = await getCollection('case-studies');
+// Inhalt und Texte: src/seiten/Arbeiten.astro
+import Arbeiten from '../../seiten/Arbeiten.astro';
 ---
 
-<BaseLayout title="Arbeiten" description="Übersicht aller Case Studies von Hannah Zobel. (Platzhalter)">
-  <div class="container section">
-    <header class="seitenkopf">
-      <h1>Arbeiten</h1>
-      <p class="lead prose">Platzhalter: Kurze Einleitung zu den Projekten.</p>
-    </header>
-    <CaseGrid eintraege={alle} ebene="h2" />
-  </div>
-</BaseLayout>
-
-<style>
-  .seitenkopf {
-    margin-bottom: var(--space-7);
-  }
-</style>
+<Arbeiten sprache="de" />

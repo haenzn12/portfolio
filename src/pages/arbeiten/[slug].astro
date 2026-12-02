@@ -26,7 +26,7 @@ const { Content } = await render(eintrag);
 
 <BaseLayout title={title} description={kurzbeschreibung} ogType="article">
   <article class="container section">
-    <p><a href="/arbeiten/">← Alle Arbeiten</a></p>
+    <p class="zurueck"><a href="/arbeiten/">← Alle Arbeiten</a></p>
     <header class="prose">
       <h1>{title}</h1>
       <p class="lead">{kurzbeschreibung}</p>
@@ -58,32 +58,61 @@ const { Content } = await render(eintrag);
 </BaseLayout>
 
 <style>
+  /* Case Studies: bewusst ruhig und gut lesbar (Archivo, ca. 70 Zeichen). */
+  .zurueck {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
   .fakten {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: var(--space-4);
-    margin: var(--space-6) 0;
+    max-width: var(--prose-width);
+    margin: var(--space-6) 0 var(--space-5);
     padding: var(--space-5);
     background: var(--color-surface);
+    border: var(--line);
     border-radius: var(--radius-md);
   }
 
   .fakten dt {
-    font-size: var(--font-size-sm);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-label);
+    text-transform: uppercase;
     color: var(--color-text-muted);
   }
 
   .fakten dd {
     margin: 0;
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-semibold);
   }
 
   .cover {
     margin-block: var(--space-6);
+    border: var(--line);
     border-radius: var(--radius-md);
   }
 
   .inhalt {
-    margin-top: var(--space-6);
+    margin-top: var(--space-7);
+    font-size: 1.125rem;
+    line-height: var(--line-height-prose);
+  }
+
+  .inhalt :global(h2) {
+    font-size: var(--font-size-lg);
+    margin-top: var(--space-7);
+  }
+
+  .inhalt :global(img) {
+    border: var(--line);
+    border-radius: var(--radius-md);
   }
 </style>

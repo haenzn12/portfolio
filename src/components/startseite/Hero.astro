@@ -1,10 +1,10 @@
 ---
 /**
- * Hero der Startseite: Porträt, statisches Badge „Offen für neue Rollen“
- * und die drei Zeilen darunter.
+ * Hero der Startseite: Porträt und die drei Zeilen darunter.
+ * Foto austauschen: Datei src/assets/portrait.jpg ersetzen.
  */
 import Portrait from '../Portrait.astro';
-import Badge from './Badge.astro';
+import portraitFoto from '../../assets/portrait.jpg';
 import { heroZeilen } from '../../data/startseite';
 import { site } from '../../data/site';
 ---
@@ -12,8 +12,10 @@ import { site } from '../../data/site';
 <section class="hero" aria-labelledby="hero-titel">
   <h1 id="hero-titel" class="visually-hidden">{site.name}, {site.rolle}</h1>
   <div class="hero-inner">
-    <Portrait />
-    <Badge />
+    <Portrait
+      bild={portraitFoto}
+      alt="Hannah Zobel lächelt in die Kamera, Schwarzweißfoto vor einer Graffiti-Wand"
+    />
     <ul class="zeilen" role="list">
       {heroZeilen.map((zeile) => <li>{zeile}</li>)}
     </ul>

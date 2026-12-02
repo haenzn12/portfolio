@@ -1,0 +1,144 @@
+---
+/**
+ * Dunkler KI-Abschnitt: drei Schritte und ein Auszug aus dem Arbeitsprotokoll.
+ */
+import SectionHead from '../SectionHead.astro';
+import { ki } from '../../data/startseite';
+---
+
+<section class="ki" id="ki" aria-labelledby="ki-titel">
+  <div class="container">
+    <SectionHead id="ki-titel" text={ki.text} ohneLinie>
+      Wie ich mit<br /><span class="hl">KI</span> arbeite
+    </SectionHead>
+
+    <ol class="ki-grid" role="list">
+      {
+        ki.schritte.map((s) => (
+          <li class="schritt reveal">
+            <span class="label">{s.label}</span>
+            <h3>{s.titel}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <figure class="terminal reveal">
+      <figcaption class="visually-hidden">Beispiel aus dem Arbeitsprotokoll</figcaption>
+      <div class="leiste" aria-hidden="true"><i></i><i></i><i></i></div>
+      <pre><span class="zeile kommentar">{ki.protokoll.kommentar}</span>{ki.protokoll.zeilen.map((z) => <span class="zeile"><span class="wer">{z.wer} ›</span> {z.text}</span>)}</pre>
+    </figure>
+
+    <div class="mehr">
+      <a class="btn btn--oliv" href="/ki/">Mehr zu meinem KI-Workflow →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ki {
+    /* Im dunklen Bereich helle Linien und Fokusfarbe */
+    --color-border: color-mix(in srgb, var(--farbe-papier) 40%, transparent);
+    --color-focus: var(--farbe-oliv);
+    background: var(--farbe-tanne);
+    color: var(--farbe-papier);
+    border-block: var(--border-width) solid var(--farbe-tanne);
+  }
+
+  .ki :global(.hl) {
+    color: var(--farbe-tanne);
+  }
+
+  .ki-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--space-6);
+  }
+
+  .schritt {
+    border: var(--line);
+    border-radius: var(--radius-md);
+    padding: 22px;
+  }
+
+  .schritt .label {
+    color: var(--farbe-oliv);
+  }
+
+  h3 {
+    margin: 12px 0 8px;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-regular);
+    font-size: 1.625rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .schritt p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .terminal {
+    margin: 0 0 var(--space-6);
+    border: var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .leiste {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: var(--line);
+  }
+
+  .leiste i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.2px solid var(--farbe-papier);
+  }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px;
+    font-family: var(--font-mono);
+    font-size: 0.84375rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+  }
+
+  .zeile {
+    display: block;
+  }
+
+  .kommentar {
+    color: var(--farbe-oliv);
+  }
+
+  .wer {
+    color: var(--farbe-rosa);
+  }
+
+  .mehr {
+    display: flex;
+    justify-content: center;
+    padding-bottom: var(--space-section);
+  }
+
+  .mehr .btn {
+    border-color: var(--farbe-papier);
+  }
+
+  @media (max-width: 56.25rem) {
+    .ki-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

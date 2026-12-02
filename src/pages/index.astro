@@ -1,55 +1,48 @@
 ---
 /**
- * Startseite ( / )
- * Hero-Bereich + ausgewählte Case Studies (featured: true).
+ * Startseite ( / ) – nach dem Entwurf design/startseite-c.html.
+ * Die Texte stehen in src/data/startseite.ts, die Projekte kommen aus
+ * der Content Collection "case-studies" (featured: true).
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CaseStudyCard from '../components/CaseStudyCard.astro';
-import { site } from '../data/site';
+import Hero from '../components/startseite/Hero.astro';
+import Laufband from '../components/startseite/Laufband.astro';
+import Intro from '../components/startseite/Intro.astro';
+import KiAbschnitt from '../components/startseite/KiAbschnitt.astro';
+import MeinWeg from '../components/startseite/MeinWeg.astro';
+import Kontakt from '../components/startseite/Kontakt.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CaseGrid from '../components/CaseGrid.astro';
+import { laufband, arbeitenText } from '../data/startseite';
 
-const ausgewaehlt = (await getCollection('case-studies', ({ data }) => data.featured)).sort(
-  (a, b) => a.data.reihenfolge - b.data.reihenfolge,
-);
+const ausgewaehlt = await getCollection('case-studies', ({ data }) => data.featured);
 ---
 
-<BaseLayout description="Hannah Zobel, Product Designerin. Ausgewählte Arbeiten und Case Studies. (Platzhalter)">
-  <section class="container section hero" aria-labelledby="hero-titel">
-    <h1 id="hero-titel">{site.name}</h1>
-    <p class="lead">{site.rolle}</p>
-    <p class="prose">Platzhalter: Ein Satz darüber, was ich gestalte und wofür ich stehe.</p>
+<BaseLayout description="Hannah Zobel, Product Designerin aus Leipzig. Ausgewählte Arbeiten und Case Studies. (Platzhalter)">
+  <Hero />
+  <Laufband begriffe={laufband} />
+  <Intro />
+
+  <section id="arbeiten" aria-labelledby="arbeiten-titel">
+    <div class="container">
+      <SectionHead id="arbeiten-titel" text={arbeitenText}>Ausgewählte<br />Arbeiten</SectionHead>
+      <CaseGrid eintraege={ausgewaehlt} />
+      <div class="alle">
+        <a class="btn" href="/arbeiten/">Alle Arbeiten ansehen →</a>
+      </div>
+    </div>
   </section>
 
-  <section class="container section" aria-labelledby="arbeiten-titel">
-    <h2 id="arbeiten-titel">Ausgewählte Arbeiten</h2>
-    <ul class="grid" role="list">
-      {
-        ausgewaehlt.map((eintrag) => (
-          <li>
-            <CaseStudyCard eintrag={eintrag} ebene="h3" />
-          </li>
-        ))
-      }
-    </ul>
-    <p><a href="/arbeiten/">Alle Arbeiten ansehen</a></p>
-  </section>
+  <KiAbschnitt />
+  <MeinWeg />
+  <Kontakt />
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-block: var(--space-9) var(--space-7);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-    gap: var(--space-5);
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-6);
-  }
-
-  h2 {
-    margin-top: 0;
+  .alle {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-7) var(--space-section);
   }
 </style>

@@ -1,69 +1,279 @@
 ---
 /**
- * Vorschau-Kachel einer Case Study (für Startseite und /arbeiten).
+ * Vorschau-Karte einer Case Study (Startseite und /arbeiten).
+ * Oben ein farbiges Visual mit Nummer, angedeutetem Screen und optionalen
+ * Anmerkungs-Labels (Feld "anmerkungen" im Frontmatter), unten Meta, Titel,
+ * Kurzbeschreibung und Tags. Die ganze Karte ist klickbar.
  */
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   eintrag: CollectionEntry<'case-studies'>;
+  /** Laufende Nummer, z. B. 1 → "01" */
+  nummer: number;
   /** Überschriften-Ebene, damit die Gliederung der Seite stimmt */
   ebene?: 'h2' | 'h3';
 }
 
-const { eintrag, ebene = 'h2' } = Astro.props;
-const { title, kurzbeschreibung, firma, tags } = eintrag.data;
+const { eintrag, nummer, ebene = 'h3' } = Astro.props;
+const { title, kurzbeschreibung, firma, zeitraum, rolle, tags, inArbeit, kartenfarbe, bildschirm, anmerkungen } =
+  eintrag.data;
 const Heading = ebene;
+const nr = String(nummer).padStart(2, '0');
+// Farbe der Flächen im angedeuteten Screen: Kontrast zur Kartenfarbe
+const fuellung = kartenfarbe === 'rosa' ? 'var(--farbe-oliv)' : 'var(--farbe-rosa)';
 ---
 
-<article class="card">
-  <Heading class="card-title">
-    <a href={`/arbeiten/${eintrag.id}/`}>{title}</a>
-  </Heading>
-  <p class="muted card-meta">{firma}</p>
-  <p>{kurzbeschreibung}</p>
-  {
-    tags.length > 0 && (
-      <ul class="tags" aria-label="Schlagworte">
-        {tags.map((tag) => (
-          <li>{tag}</li>
-        ))}
-      </ul>
-    )
-  }
+<article class="case">
+  <div class:list={['visual', `visual--${kartenfarbe}`]} aria-hidden="true">
+    <span class="num">{nr}</span>
+    {inArbeit && <span class="soon">Case Study folgt</span>}
+    {
+      bildschirm === 'breit' ? (
+        <div class="screen screen--breit" style={`--fill: ${fuellung}`}>
+          <i class="b" />
+          <i class="b" style="background: var(--farbe-oliv)" />
+          <i class="b" style="background: var(--farbe-tanne)" />
+          <i />
+          <i class="s" />
+          <i />
+        </div>
+      ) : (
+        <div class="screen" style={`--fill: ${fuellung}`}>
+          <i class="s" />
+          <i class="b" />
+          <i />
+          <i class="s" />
+          <i />
+          <i class="b" />
+        </div>
+      )
+    }
+    {anmerkungen?.map((a) => <span class:list={['note', `note--${a.position}`]}>{a.text}</span>)}
+  </div>
+  <div class="body">
+    <p class="meta">
+      {firma} · {zeitraum} · {rolle}
+    </p>
+    <Heading class="titel">
+      <a href={`/arbeiten/${eintrag.id}/`}>
+        {title}
+        {inArbeit && <span class="visually-hidden"> (Case Study folgt)</span>}
+      </a>
+    </Heading>
+    <p class="text">{kurzbeschreibung}</p>
+    {
+      tags.length > 0 && (
+        <ul class="tags" aria-label="Schlagworte">
+          {tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </article>
 
 <style>
-  .card {
+  .case {
     position: relative;
-    padding: var(--space-5);
-    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: var(--line);
     border-radius: var(--radius-md);
+    overflow: hidden;
     background: var(--color-bg);
+    transition:
+      transform var(--duration-medium) var(--easing-bounce),
+      box-shadow var(--duration-medium) var(--easing);
   }
 
-  .card-title {
-    font-size: var(--font-size-md);
-    margin: 0 0 var(--space-2);
+  .case:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-hard);
   }
 
-  /* Ganze Kachel klickbar, Link bleibt aber der einzige Fokuspunkt */
-  .card-title a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-
-  .card:focus-within {
+  /* Tastatur: ganze Karte bekommt den Fokusrahmen */
+  .case:focus-within {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
 
-  .card-title a:focus-visible {
+  .titel a:focus-visible {
     outline: none;
   }
 
-  .card-meta {
-    margin-bottom: var(--space-3);
-    font-size: var(--font-size-sm);
+  /* --- Visual --- */
+  .visual {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-bottom: var(--line);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .visual--rosa { background: var(--farbe-rosa); }
+  .visual--oliv { background: var(--farbe-oliv); }
+  .visual--salbei { background: var(--farbe-salbei); }
+  .visual--sand { background: var(--farbe-sand); }
+
+  .num {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1;
+  }
+
+  .soon {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.6875rem;
+    background: var(--color-bg);
+    border: var(--line-thin);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .screen {
+    width: 44%;
+    aspect-ratio: 9 / 16;
+    max-height: 82%;
+    background: var(--farbe-weiss-warm);
+    border: var(--line);
+    border-radius: var(--radius-lg);
+    padding: 12% 9% 0;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.55);
+    transform: rotate(-3deg);
+    transition: transform 400ms var(--easing-bounce);
+  }
+
+  .case:hover .screen {
+    transform: rotate(0) translateY(-6px);
+  }
+
+  .screen i {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--farbe-tanne) 16%, transparent);
+  }
+
+  .screen i.b {
+    height: 46px;
+    border-radius: var(--radius-md);
+    background: var(--fill, var(--farbe-oliv));
+  }
+
+  .screen i.s {
+    width: 60%;
+  }
+
+  .screen--breit {
+    width: 64%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    padding: 5% 5% 0;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .screen--breit i.b {
+    height: 34px;
+  }
+
+  /* Anmerkungs-Label mit kleinem Eckpunkt */
+  .note {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-medium);
+    font-size: 0.71875rem;
+    line-height: 1;
+    background: var(--color-bg);
+    border: var(--line-thin);
+    padding: 6px 9px 6px 10px;
+    white-space: nowrap;
+  }
+
+  .note::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 8px;
+    height: 8px;
+    background: var(--farbe-tanne);
+    border: 1px solid var(--farbe-tanne);
+  }
+
+  .note--oben-links { left: 7%; top: 20%; }
+  .note--oben-rechts { right: 7%; top: 22%; }
+  .note--unten-links { left: 7%; bottom: 17%; }
+  .note--unten-rechts { right: 7%; bottom: 14%; }
+
+  /* --- Text --- */
+  .body {
+    padding: 20px 22px 24px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .meta {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-medium);
+    font-size: 0.71875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .titel {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-regular);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .titel a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Ganze Karte klickbar, der Link bleibt aber der einzige Fokuspunkt */
+  .titel a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .text {
+    margin: 0;
+    font-size: 0.96875rem;
+    line-height: 1.5;
+    max-width: 46ch;
+  }
+
+  .tags {
+    margin-top: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case,
+    .screen {
+      transition: none;
+    }
   }
 </style>

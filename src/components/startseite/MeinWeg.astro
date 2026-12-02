@@ -1,0 +1,108 @@
+---
+/**
+ * „Mein Weg“: Polaroid-Stapel und Stationen als Zeitleiste.
+ */
+import SectionHead from '../SectionHead.astro';
+import Polaroid from '../Polaroid.astro';
+import { weg } from '../../data/startseite';
+
+// Positionen der drei Polaroids im Stapel (aus dem Entwurf)
+const positionen = ['left: 2%; top: 8%', 'left: 34%; top: 0', 'left: 18%; top: 30%'];
+---
+
+<section id="ueber" aria-labelledby="weg-titel">
+  <div class="container">
+    <SectionHead id="weg-titel" text={weg.text}>Mein Weg</SectionHead>
+    <div class="about">
+      <div class="stapel reveal" aria-hidden="true">
+        {weg.polaroids.map((p, i) => <Polaroid {...p} class="im-stapel" style={positionen[i % positionen.length]} />)}
+      </div>
+      <div class="reveal">
+        <ol class="pfad">
+          {
+            weg.stationen.map((s) => (
+              <li>
+                <span class="label">{s.label}</span>
+                <b>{s.titel}</b>
+                {s.text}
+              </li>
+            ))
+          }
+        </ol>
+        <p>{weg.freizeit}</p>
+        <a class="btn btn--ghost" href="/ueber-mich/">Mehr über mich →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding-bottom: var(--space-section);
+  }
+
+  .stapel {
+    position: relative;
+    height: clamp(300px, 32vw, 400px);
+  }
+
+  .stapel :global(.im-stapel) {
+    position: absolute;
+    width: clamp(150px, 17vw, 200px);
+  }
+
+  .pfad {
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+    border-left: var(--line);
+  }
+
+  .pfad li {
+    position: relative;
+    padding: 0 0 18px 22px;
+  }
+
+  /* Markierung auf der Linie: kleines Quadrat in Tannengrün */
+  .pfad li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.45em;
+    width: 10px;
+    height: 10px;
+    background: var(--farbe-oliv);
+    border: var(--line);
+  }
+
+  .pfad .label {
+    display: block;
+    color: var(--color-text-muted);
+    margin-bottom: 2px;
+  }
+
+  .pfad b {
+    font-weight: var(--font-weight-semibold);
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0 0 22px;
+    max-width: 44ch;
+  }
+
+  @media (max-width: 56.25rem) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+
+    .stapel {
+      height: 300px;
+    }
+  }
+</style>

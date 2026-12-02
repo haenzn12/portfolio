@@ -1,14 +1,19 @@
 ---
 # Kopfbereich (Frontmatter): Felder siehe src/content.config.ts
-title: 'flüge.de (Platzhalter)'
-kurzbeschreibung: 'Platzhalter: Ein bis zwei Sätze, worum es in diesem Projekt geht.'
+# Texte der Karte aus dem Entwurf design/startseite-c.html (Platzhalter).
+title: 'flüge.de Projekt'
+kurzbeschreibung: 'Platzhalter, bis du die Projekte von flüge.de lieferst.'
 firma: 'flüge.de'
-zeitraum: 'Platzhalter'
-rolle: 'Platzhalter'
+zeitraum: '2026'
+rolle: 'UX/UI Design'
 team: 'Platzhalter'
-tags: ['Platzhalter']
-reihenfolge: 4
-featured: false
+tags: ['Travel', 'E-Commerce']
+reihenfolge: 1
+featured: true
+inArbeit: true
+kartenfarbe: rosa
+anmerkungen:
+  - { text: 'Buchungsflow', position: unten-links }
 ---
 
 > **Platzhalter:** Diese Case Study ist noch nicht ausgefüllt. Alle Texte auf dieser Seite sind Vorlagen.

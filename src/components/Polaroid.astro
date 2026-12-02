@@ -1,0 +1,63 @@
+---
+/**
+ * Polaroid-Foto mit Bildunterschrift. Ohne Bild: farbiger Platzhalter-Verlauf.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  bildunterschrift: string;
+  /** Platzhalter-Verlauf, solange kein Bild da ist */
+  verlauf?: string;
+  bild?: ImageMetadata;
+  alt?: string;
+  /** Drehung in Grad */
+  drehung?: number;
+  class?: string;
+  style?: string;
+}
+
+const { bildunterschrift, verlauf, bild, alt = '', drehung = 0, class: klasse, style = '' } = Astro.props;
+---
+
+<figure class:list={['polaroid', klasse]} style={`--drehung: ${drehung}deg; ${style}`}>
+  {
+    bild ? (
+      <Image class="foto" src={bild} alt={alt} width={300} />
+    ) : (
+      <div class="foto" style={`background: ${verlauf ?? 'var(--farbe-oliv)'}`} />
+    )
+  }
+  <figcaption>{bildunterschrift}</figcaption>
+</figure>
+
+<style>
+  .polaroid {
+    margin: 0;
+    width: clamp(110px, 13vw, 150px);
+    background: var(--farbe-weiss-warm);
+    padding: 8px 8px 28px;
+    border: 1px solid rgb(0 0 0 / 0.14);
+    box-shadow: var(--shadow-soft);
+    transform: rotate(var(--drehung));
+    transition: transform var(--duration-medium) var(--easing-bounce);
+  }
+
+  .polaroid:hover {
+    transform: rotate(0) translateY(-4px) scale(1.04);
+  }
+
+  .foto {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-align: center;
+    margin-top: 8px;
+    color: var(--color-text-muted);
+  }
+</style>

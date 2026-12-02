@@ -35,6 +35,27 @@ const caseStudies = defineCollection({
       reihenfolge: z.number().int(),
       /** true = erscheint auf der Startseite */
       featured: z.boolean().default(false),
+      /** true = Karte zeigt das Schild „Case Study folgt“ */
+      inArbeit: z.boolean().default(false),
+      /** Hintergrundfarbe der Vorschau-Karte */
+      kartenfarbe: z.enum(['rosa', 'oliv', 'salbei', 'sand']).default('rosa'),
+      /** Form des angedeuteten Screens: "hoch" = App, "breit" = Web/Desktop */
+      bildschirm: z.enum(['hoch', 'breit']).default('hoch'),
+      /**
+       * Optionale Anmerkungs-Labels auf der Vorschau-Karte (max. 3),
+       * z. B. { text: 'Usability-Test', position: 'unten-links' }
+       */
+      anmerkungen: z
+        .array(
+          z.object({
+            text: z.string(),
+            position: z
+              .enum(['oben-links', 'oben-rechts', 'unten-links', 'unten-rechts'])
+              .default('unten-links'),
+          }),
+        )
+        .max(3)
+        .optional(),
     }),
 });
 

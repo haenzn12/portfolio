@@ -1,0 +1,63 @@
+---
+/**
+ * Hero der Startseite: Porträt, statisches Badge „Offen für neue Rollen“
+ * und die drei Zeilen darunter.
+ */
+import Portrait from '../Portrait.astro';
+import Badge from './Badge.astro';
+import { heroZeilen } from '../../data/startseite';
+import { site } from '../../data/site';
+---
+
+<section class="hero" aria-labelledby="hero-titel">
+  <h1 id="hero-titel" class="visually-hidden">{site.name}, {site.rolle}</h1>
+  <div class="hero-inner">
+    <Portrait />
+    <Badge />
+    <ul class="zeilen" role="list">
+      {heroZeilen.map((zeile) => <li>{zeile}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(86vh, 760px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-bottom: var(--line);
+    background:
+      radial-gradient(ellipse 30% 42% at 50% 40%, rgb(255 236 205 / 0.55), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 50% 110%, rgb(60 45 30 / 0.55), transparent 70%),
+      linear-gradient(200deg, #b9c06a 0%, #8d8a4c 42%, #5c4a35 100%);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding: clamp(48px, 8vh, 90px) var(--gutter) clamp(40px, 7vh, 80px);
+  }
+
+  .zeilen {
+    margin: clamp(28px, 4vh, 40px) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .zeilen li {
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-semibold);
+    font-size: clamp(0.875rem, 1.6vw, 1.1875rem);
+    line-height: 1.35;
+    background: var(--farbe-rosa);
+    padding: 3px 10px;
+    border: var(--line-thin);
+  }
+</style>

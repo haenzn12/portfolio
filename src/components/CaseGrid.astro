@@ -1,0 +1,43 @@
+---
+/**
+ * Raster aus Case-Study-Karten (2 Spalten, mobil 1 Spalte).
+ * Sortiert nach dem Feld "reihenfolge".
+ */
+import type { CollectionEntry } from 'astro:content';
+import CaseStudyCard from './CaseStudyCard.astro';
+
+interface Props {
+  eintraege: CollectionEntry<'case-studies'>[];
+  ebene?: 'h2' | 'h3';
+}
+
+const { eintraege, ebene = 'h3' } = Astro.props;
+const sortiert = [...eintraege].sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+---
+
+<ul class="cases" role="list">
+  {
+    sortiert.map((eintrag, i) => (
+      <li class="reveal">
+        <CaseStudyCard eintrag={eintrag} nummer={i + 1} ebene={ebene} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(18px, 2.5vw, 32px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (max-width: 56.25rem) {
+    .cases {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

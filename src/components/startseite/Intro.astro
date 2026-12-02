@@ -1,0 +1,66 @@
+---
+/**
+ * Intro: „Hi, ich bin Hannah“ mit kurzem Text, Buttons und zwei Polaroids.
+ */
+import Polaroid from '../Polaroid.astro';
+import { intro } from '../../data/startseite';
+---
+
+<section class="container intro" aria-labelledby="intro-titel">
+  <h2 id="intro-titel" class="reveal">Hi, ich<br />bin Hannah</h2>
+  <div class="reveal">
+    <span class="label">Platzhalter-Text</span>
+    <p>{intro.text}</p>
+    <div class="btns">
+      <a class="btn" href="#arbeiten">Meine Arbeiten →</a>
+      <a class="btn btn--ghost" href="/lebenslauf/">Lebenslauf</a>
+    </div>
+    <div class="polas" aria-hidden="true">
+      {intro.polaroids.map((p) => <Polaroid {...p} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding-block: var(--space-section);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-regular);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: var(--line-height-display);
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  p {
+    margin: 0 0 22px;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 36ch;
+  }
+
+  .polas {
+    display: flex;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  @media (max-width: 56.25rem) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

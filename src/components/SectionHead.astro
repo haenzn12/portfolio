@@ -1,0 +1,53 @@
+---
+/**
+ * Abschnitts-Kopf der Startseite: große Headline links, kurzer Text rechts,
+ * Linie oben. Die Headline kommt über den Slot (Zeilenumbrüche mit <br />).
+ */
+interface Props {
+  /** id der Headline, für aria-labelledby des Abschnitts */
+  id: string;
+  text?: string;
+  /** ohne Linie oben, z. B. im dunklen KI-Abschnitt */
+  ohneLinie?: boolean;
+}
+
+const { id, text, ohneLinie = false } = Astro.props;
+---
+
+<div class:list={['sec-head', 'reveal', { 'ohne-linie': ohneLinie }]}>
+  <h2 id={id}><slot /></h2>
+  {text && <p>{text}</p>}
+</div>
+
+<style>
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    justify-content: space-between;
+    align-items: end;
+    padding: var(--space-section-sm) 0 var(--space-6);
+    border-top: var(--line);
+  }
+
+  .ohne-linie {
+    border-top: 0;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-display);
+    line-height: var(--line-height-display);
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0;
+    max-width: 40ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+</style>

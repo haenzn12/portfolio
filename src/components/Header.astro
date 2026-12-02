@@ -1,54 +1,55 @@
 ---
 /**
- * Kopfbereich mit Name/Logo und Hauptnavigation.
- * - Aktiver Menüpunkt wird mit aria-current="page" markiert.
- * - Auf kleinen Bildschirmen klappt das Menü über einen Button auf.
+ * Kopfbereich: rosa Kasten-Navigation mit 5 gleich breiten Feldern.
+ * - Bleibt beim Scrollen oben kleben (sticky).
+ * - Aktiver Menüpunkt wird mit aria-current="page" markiert und hell hinterlegt.
+ * - Auf dem Handy klappt das Menü über einen Button auf (aria-expanded).
  *   Ohne JavaScript bleibt die Navigation einfach sichtbar.
  */
-import { navigation, site } from '../data/site';
+import { navigation } from '../data/site';
 
 const pfad = Astro.url.pathname;
-const istAktiv = (href: string) => pfad === href || pfad.startsWith(href) || `${pfad}/` === href;
+const istAktiv = (href: string) =>
+  !href.includes('#') && (pfad === href || pfad.startsWith(href) || `${pfad}/` === href);
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/">{site.name}</a>
-
-    <nav aria-label="Hauptnavigation">
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="hauptmenue"
-      >
-        Menü
-      </button>
-      <ul id="hauptmenue" class="nav-list">
-        {
-          navigation.map((item) => (
-            <li>
-              <a href={item.href} aria-current={istAktiv(item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-  </div>
+  <nav aria-label="Hauptnavigation">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue">
+      <span>Menü</span>
+      <span class="menu-icon" aria-hidden="true"><span></span></span>
+    </button>
+    <ul id="hauptmenue" class="nav-list">
+      {
+        navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={istAktiv(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
 
 <script>
-  // Mobiles Menü: Button öffnet/schließt die Liste, Escape schließt sie.
+  // Mobiles Menü: Button öffnet/schließt die Liste, Escape schließt sie,
+  // ein Klick auf einen Link schließt sie ebenfalls.
   const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  if (button) {
-    const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
-    button.addEventListener('click', () => {
-      setOpen(button.getAttribute('aria-expanded') !== 'true');
+  const liste = document.getElementById('hauptmenue');
+  if (button && liste) {
+    const istOffen = () => button.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      button.querySelector('span')!.textContent = open ? 'Schließen' : 'Menü';
+    };
+    button.addEventListener('click', () => setOpen(!istOffen()));
+    liste.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      if (event.key === 'Escape' && istOffen()) {
         setOpen(false);
         button.focus();
       }
@@ -58,81 +59,146 @@ const istAktiv = (href: string) => pfad === href || pfad.startsWith(href) || `${
 
 <style>
   .site-header {
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg);
-  }
-
-  .header-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: var(--space-4);
-  }
-
-  .brand {
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text);
-    text-decoration: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--farbe-rosa);
+    border-bottom: var(--line);
   }
 
   .nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
   }
 
-  .nav-list a {
-    color: var(--color-text);
+  .nav-list li {
+    border-right: var(--line);
+  }
+
+  .nav-list li:last-child {
+    border-right: 0;
+  }
+
+  .nav-list a,
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--nav-height);
+    padding: 0 10px;
+    color: var(--farbe-tanne);
     text-decoration: none;
-    padding-block: var(--space-1);
-    border-bottom: 2px solid transparent;
-    transition: border-color var(--duration-fast) var(--easing);
-  }
-
-  .nav-list a:hover {
-    border-color: var(--color-border);
-  }
-
-  .nav-list a[aria-current='page'] {
-    border-color: var(--color-text);
+    text-align: center;
+    font-family: var(--font-sans);
     font-weight: var(--font-weight-bold);
+    font-size: 0.78125rem; /* 12,5 px */
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: background var(--duration-fast) var(--easing);
+  }
+
+  .nav-list a:hover,
+  .nav-list a[aria-current='page'] {
+    background: var(--farbe-papier);
+  }
+
+  /* Fokusrahmen nach innen, damit er nicht von Nachbarfeldern verdeckt wird */
+  .nav-list a:focus-visible,
+  .menu-toggle:focus-visible {
+    outline-offset: -5px;
   }
 
   .menu-toggle {
     display: none;
-    font: inherit;
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-bg);
-    color: var(--color-text);
-    border: 1px solid var(--color-text);
-    border-radius: var(--radius-sm);
+    width: 100%;
+    background: transparent;
+    border: 0;
     cursor: pointer;
   }
 
-  /* Mobile Ansicht (nur mit JavaScript wird das Menü eingeklappt) */
-  @media (max-width: 40rem) {
-    :global(.js) .menu-toggle {
-      display: inline-block;
+  /* Burger-Symbol aus drei Linien, wird beim Öffnen zum X */
+  .menu-icon,
+  .menu-icon span,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .menu-icon {
+    position: relative;
+    background: transparent;
+  }
+
+  .menu-icon span {
+    position: absolute;
+    top: 0;
+    transition: opacity var(--duration-fast) var(--easing);
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    content: '';
+    position: absolute;
+    transition: transform var(--duration-fast) var(--easing);
+  }
+
+  .menu-icon::before {
+    top: -6px;
+  }
+
+  .menu-icon::after {
+    top: 6px;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon span {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* --- Mobil: Felder untereinander, mit JavaScript eingeklappt --- */
+  @media (max-width: 51.25rem) {
+    .nav-list {
+      grid-template-columns: 1fr;
     }
 
-    :global(.js) nav {
-      display: contents;
+    .nav-list li {
+      border-right: 0;
+      border-top: var(--line);
+    }
+
+    .nav-list li:first-child {
+      border-top: 0;
+    }
+
+    .nav-list a {
+      font-size: 0.875rem;
+    }
+
+    :global(.js) .menu-toggle {
+      display: flex;
     }
 
     :global(.js) .nav-list {
       display: none;
-      flex-basis: 100%;
-      flex-direction: column;
-      padding-block: var(--space-3);
+      border-top: var(--line);
     }
 
     :global(.js) .menu-toggle[aria-expanded='true'] + .nav-list {
-      display: flex;
+      display: grid;
     }
   }
 </style>

@@ -18,6 +18,7 @@ export const navigation = [
   { label: 'KI', href: '/ki/' },
   { label: 'Über mich', href: '/ueber-mich/' },
   { label: 'Lebenslauf', href: '/lebenslauf/' },
+  { label: 'Kontakt', href: '/#kontakt' },
 ] as const;
 
 /**

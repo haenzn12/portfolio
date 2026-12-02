@@ -1,14 +1,20 @@
 ---
 # Kopfbereich (Frontmatter): Felder siehe src/content.config.ts
-title: 'Design System (Platzhalter)'
-kurzbeschreibung: 'Platzhalter: Ein bis zwei Sätze, worum es in diesem Projekt geht.'
+# Texte der Karte aus dem Entwurf design/startseite-c.html (Platzhalter).
+title: 'Design System'
+kurzbeschreibung: 'Vom Rebranding zum barrierefreien System für Web und App, das heute im Sprint-Rhythmus wächst.'
 firma: 'Evergreen'
-zeitraum: 'Platzhalter'
-rolle: 'Platzhalter'
+zeitraum: '2025'
+rolle: 'Design System Lead'
 team: 'Platzhalter'
-tags: ['Platzhalter']
+tags: ['Design Systems', 'Accessibility', 'Dev-Handoff']
 reihenfolge: 3
 featured: true
+kartenfarbe: salbei
+bildschirm: breit
+anmerkungen:
+  - { text: 'WCAG 2.1', position: oben-links }
+  - { text: 'v1.0 · Changelog', position: unten-rechts }
 ---
 
 > **Platzhalter:** Diese Case Study ist noch nicht ausgefüllt. Alle Texte auf dieser Seite sind Vorlagen.

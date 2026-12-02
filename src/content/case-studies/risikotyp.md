@@ -1,14 +1,19 @@
 ---
 # Kopfbereich (Frontmatter): Felder siehe src/content.config.ts
-title: 'Risikotyp (Platzhalter)'
-kurzbeschreibung: 'Platzhalter: Ein bis zwei Sätze, worum es in diesem Projekt geht.'
-firma: 'Platzhalter'
-zeitraum: 'Platzhalter'
-rolle: 'Platzhalter'
+# Texte der Karte aus dem Entwurf design/startseite-c.html (Platzhalter).
+title: 'Persönlicher Risikotyp'
+kurzbeschreibung: 'Wie ein Prinzip aus Dating-Apps Finanz-Einsteiger:innen hilft, ihr eigenes Risiko zu verstehen.'
+firma: 'Evergreen'
+zeitraum: '2025'
+rolle: 'End-to-End UX'
 team: 'Platzhalter'
-tags: ['Platzhalter']
+tags: ['Design Sprint', 'Research', 'Prototyping']
 reihenfolge: 2
 featured: true
+kartenfarbe: oliv
+anmerkungen:
+  - { text: 'Matching-Prinzip', position: oben-rechts }
+  - { text: 'Compliance ✓', position: unten-links }
 ---
 
 > **Platzhalter:** Diese Case Study ist noch nicht ausgefüllt. Alle Texte auf dieser Seite sind Vorlagen.

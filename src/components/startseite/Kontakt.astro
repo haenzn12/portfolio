@@ -1,0 +1,49 @@
+---
+/**
+ * Rosa Kontakt-Abschnitt am Ende der Startseite.
+ * Adressen kommen aus src/data/site.ts.
+ */
+import { kontakt } from '../../data/site';
+import { kontaktText } from '../../data/startseite';
+---
+
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+  <div class="container">
+    <h2 id="kontakt-titel" class="reveal">Lass uns<br />reden</h2>
+    <p class="reveal">{kontaktText}</p>
+    <div class="btns reveal">
+      <a class="btn btn--dunkel" href={`mailto:${kontakt.email}`}>E-Mail schreiben</a>
+      <a class="btn btn--hell" href={kontakt.linkedin} rel="noopener noreferrer">LinkedIn</a>
+      <!-- TODO: auf das PDF verlinken, sobald es existiert („Lebenslauf (PDF)“) -->
+      <a class="btn btn--hell" href="/lebenslauf/">Lebenslauf</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kontakt {
+    background: var(--farbe-rosa);
+    border-top: var(--line);
+    text-align: center;
+    padding-block: clamp(60px, 10vw, 130px);
+  }
+
+  h2 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-display-xl);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0 auto 28px;
+    max-width: 40ch;
+  }
+
+  .btns {
+    justify-content: center;
+  }
+</style>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Globale Basis-Styles: Reset, Typografie, Layout-Helfer.
+   Globale Basis-Styles: Reset, Typografie, Layout-Helfer, gemeinsame Bausteine.
    Verwendet ausschließlich Variablen aus tokens.css.
    ========================================================================== */
 @import './tokens.css';
@@ -25,6 +25,19 @@ body {
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Papierkörnung über der ganzen Seite (rein dekorativ, nicht klickbar) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 main {
@@ -38,6 +51,9 @@ svg {
   display: block;
 }
 
+/* --- Überschriften ------------------------------------------------------
+   h1: Bowlby One (kurze Headlines). h2/h3: Archivo fett, damit längere
+   Inhaltsseiten ruhig bleiben. Die Startseite setzt eigene Display-Stile. */
 h1,
 h2,
 h3 {
@@ -45,9 +61,26 @@ h3 {
   margin: 0 0 var(--space-4);
 }
 
-h1 { font-size: var(--font-size-2xl); }
-h2 { font-size: var(--font-size-xl); margin-top: var(--space-7); }
-h3 { font-size: var(--font-size-md); margin-top: var(--space-5); }
+h1 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-top: var(--space-7);
+}
+
+h3 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  margin-top: var(--space-5);
+}
 
 p,
 ul,
@@ -57,23 +90,30 @@ ol {
 
 a {
   color: var(--color-accent);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
 }
 
 /* Sichtbarer Fokus für Tastaturnutzung */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
+}
+
+/* Sprungziele nicht unter der festen Navigation verstecken */
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
 }
 
 /* Weiches Scrollen nur, wenn keine reduzierte Bewegung gewünscht ist */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -87,7 +127,7 @@ a:hover {
   }
 }
 
-/* --- Layout-Helfer --- */
+/* --- Layout-Helfer ------------------------------------------------------- */
 .container {
   width: 100%;
   max-width: var(--content-width);
@@ -100,16 +140,36 @@ a:hover {
 }
 
 .section {
-  padding-block: var(--space-8);
+  padding-block: var(--space-section-sm);
 }
 
 .lead {
   font-size: var(--font-size-md);
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
 .muted {
   color: var(--color-text-muted);
+}
+
+/* Kurzes Mono-Label (Meta, Kategorien). Nie für lange Texte verwenden. */
+.label {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+/* Rosa Textmarker */
+.hl {
+  background: var(--farbe-rosa);
+  color: var(--farbe-tanne);
+  padding: 1px 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Nur für Screenreader sichtbar */
@@ -130,24 +190,75 @@ a:hover {
   position: absolute;
   left: var(--space-4);
   top: -100%;
-  z-index: 100;
+  z-index: 1000;
   padding: var(--space-2) var(--space-4);
   background: var(--color-text);
   color: var(--color-bg);
-  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-semibold);
 }
 
 .skip-link:focus {
-  top: var(--space-4);
+  top: var(--space-2);
 }
 
-/* Platzhalter-Text in Markdown/Seiten optisch markieren */
+/* --- Buttons --------------------------------------------------------------
+   <a class="btn">: rosa Pille. Varianten: .btn--ghost, .btn--dunkel, .btn--hell
+   Beim Hover hebt sich der Button mit hartem Schatten ab. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  color: var(--farbe-tanne);
+  text-decoration: none;
+  background: var(--farbe-rosa);
+  border: var(--border-width) solid var(--farbe-tanne);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.375rem;
+  transition:
+    transform var(--duration-fast) var(--easing),
+    box-shadow var(--duration-fast) var(--easing);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn--hell {
+  background: var(--farbe-papier);
+}
+
+.btn--dunkel {
+  background: var(--farbe-tanne);
+  color: var(--farbe-papier);
+}
+
+.btn--oliv {
+  background: var(--farbe-oliv);
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* --- Platzhalter-Hinweise -------------------------------------------------- */
 .platzhalter,
 .prose blockquote {
   margin: 0 0 var(--space-4);
   padding: var(--space-3) var(--space-4);
   background: var(--color-todo-bg);
-  border-left: 4px solid var(--color-todo-border);
+  border: var(--line);
+  border-left-width: 6px;
   color: var(--color-todo-text);
   border-radius: var(--radius-sm);
 }
@@ -156,22 +267,41 @@ a:hover {
   margin-bottom: 0;
 }
 
-/* Schlagwort-Liste */
+/* --- Schlagwort-Liste ------------------------------------------------------ */
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 6px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .tags li {
-  font-size: var(--font-size-sm);
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  padding: 4px 10px;
+  border: var(--line-thin);
+  border-radius: var(--radius-pill);
+}
+
+/* --- Einblenden beim Scrollen --------------------------------------------
+   Nur aktiv, wenn JavaScript läuft (Klasse .js) und Bewegung erlaubt ist.
+   Ohne JavaScript bleibt alles sofort sichtbar. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity var(--duration-slow) var(--easing),
+      transform var(--duration-slow) var(--easing-bounce);
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Hauptbereich ist per Skip-Link fokussierbar, braucht aber keinen Rahmen */

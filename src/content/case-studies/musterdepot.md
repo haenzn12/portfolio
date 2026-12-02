@@ -1,14 +1,19 @@
 ---
 # Kopfbereich (Frontmatter): Felder siehe src/content.config.ts
-title: 'Musterdepot (Platzhalter)'
-kurzbeschreibung: 'Platzhalter: Ein bis zwei Sätze, worum es in diesem Projekt geht.'
-firma: 'Platzhalter'
-zeitraum: 'Platzhalter'
-rolle: 'Platzhalter'
+# Texte der Karte aus dem Entwurf design/startseite-c.html (Platzhalter).
+title: 'Interaktives Musterdepot'
+kurzbeschreibung: 'Geldanlage ausprobieren, bevor man sich traut: ein risikofreier Einstieg für Unentschlossene.'
+firma: 'Evergreen'
+zeitraum: '2023'
+rolle: 'End-to-End UX'
 team: 'Platzhalter'
-tags: ['Platzhalter']
-reihenfolge: 1
+tags: ['Interviews', 'Journey Mapping', 'Testing']
+reihenfolge: 4
 featured: true
+kartenfarbe: sand
+anmerkungen:
+  - { text: '68 % unsicher', position: oben-rechts }
+  - { text: 'Usability-Test', position: unten-links }
 ---
 
 > **Platzhalter:** Diese Case Study ist noch nicht ausgefüllt. Alle Texte auf dieser Seite sind Vorlagen.

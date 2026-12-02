@@ -1,44 +1,77 @@
 /* ==========================================================================
-   Design-Tokens – bewusst NEUTRALE Platzhalter.
+   Design-Tokens – Richtung „Bold 90s Studio“
    --------------------------------------------------------------------------
-   Hier wird später die eigentliche Designrichtung festgelegt (Farben,
-   Schriften, Abstände). Alle Komponenten verwenden nur diese Variablen,
-   d. h. eine Änderung hier wirkt sich auf die ganze Website aus.
+   Übernommen aus dem Entwurf design/startseite-c.html.
+   Alle Komponenten verwenden nur diese Variablen: Eine Änderung hier wirkt
+   sich auf die ganze Website aus.
    ========================================================================== */
 
 :root {
-  /* --- Farben (Kontraste geprüft: Text auf Hintergrund ≥ 4.5:1) --- */
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-text: #1f1f1f;          /* ~16:1 auf Weiß */
-  --color-text-muted: #52525b;    /* ~7.7:1 auf Weiß */
-  --color-border: #d4d4d8;
-  --color-accent: #1d4ed8;        /* Links, ~6.7:1 auf Weiß */
-  --color-accent-contrast: #ffffff;
-  --color-focus: #1d4ed8;
-  --color-todo-bg: #fef9c3;       /* Hinweisboxen für Platzhalter */
-  --color-todo-border: #a16207;
-  --color-todo-text: #422006;
+  /* --- Grundfarben ------------------------------------------------------ */
+  --farbe-papier: #fbf7f2;     /* Off-White, Seitenhintergrund */
+  --farbe-tanne: #1f2a1c;      /* Tannengrün, Text und Linien */
+  --farbe-rosa: #e9c2d0;       /* Altrosa: Navigation, Buttons, Markierungen */
+  --farbe-oliv: #dcd98c;       /* Limette-Oliv: Laufband, Badge */
+  --farbe-beere: #8a1f4e;      /* nur für Fokusrahmen und kleine Markierungen */
+  --farbe-salbei: #cfd6c4;     /* Kartenhintergrund (aus dem Entwurf) */
+  --farbe-sand: #e9d9c4;       /* Kartenhintergrund (aus dem Entwurf) */
+  --farbe-weiss-warm: #fffdf8; /* Polaroids, angedeutete Screens */
 
-  /* --- Typografie ---
-     Systemschriften, bis eigene Fonts (selbst gehostet, DSGVO) feststehen. */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* --- Rollen (diese Namen benutzen die Komponenten) ---------------------
+     Kontraste geprüft: Text auf Papier ca. 14:1, gedämpfter Text ca. 7:1. */
+  --color-bg: var(--farbe-papier);
+  --color-surface: var(--farbe-weiss-warm);
+  --color-text: var(--farbe-tanne);
+  --color-text-muted: #4b5446;
+  --color-border: var(--farbe-tanne);
+  --color-accent: var(--farbe-tanne);
+  --color-accent-contrast: var(--farbe-papier);
+  --color-focus: var(--farbe-beere);
+  /* Hinweisboxen für Platzhalter */
+  --color-todo-bg: var(--farbe-oliv);
+  --color-todo-border: var(--farbe-tanne);
+  --color-todo-text: var(--farbe-tanne);
 
-  /* Typo-Skala (ca. Faktor 1.25) */
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-md: 1.25rem;
+  /* --- Schriften (selbst gehostet über @fontsource, siehe BaseLayout) ---
+     Bowlby One: nur kurze Headlines. Archivo: Fließtext, Navigation, Buttons.
+     IBM Plex Mono: Labels, Meta, kurze Zeilen. */
+  --font-display: 'Bowlby One', 'Arial Black', sans-serif;
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Typo-Skala */
+  --font-size-xs: 0.75rem;     /* 12 px, Mono-Labels */
+  --font-size-sm: 0.875rem;    /* 14 px */
+  --font-size-base: 1.0625rem; /* 17 px, Fließtext */
+  --font-size-md: 1.25rem;     /* 20 px */
   --font-size-lg: 1.5625rem;
-  --font-size-xl: 1.953rem;
-  --font-size-2xl: clamp(2rem, 1.5rem + 2.5vw, 3.052rem);
+  --font-size-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  --font-size-2xl: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  /* große Display-Headlines der Startseite */
+  --font-size-display: clamp(2.5rem, 1.2rem + 5.5vw, 5rem);
+  --font-size-display-xl: clamp(3.25rem, 1rem + 10vw, 9.375rem);
 
-  --line-height-tight: 1.2;
+  --line-height-tight: 1.1;
+  --line-height-display: 0.9;
   --line-height-base: 1.6;
+  --line-height-prose: 1.7;
   --font-weight-regular: 400;
-  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800;
+  --letter-spacing-label: 0.1em;
 
-  /* --- Abstände (Spacing-Skala) --- */
+  /* --- Linien und Schatten --------------------------------------------- */
+  --border-width: 1.5px;
+  --border-width-thin: 1.2px;
+  --line: var(--border-width) solid var(--color-border);
+  --line-thin: var(--border-width-thin) solid var(--color-border);
+  --shadow-hard-sm: 3px 3px 0 var(--farbe-tanne);
+  --shadow-hard: 6px 6px 0 var(--farbe-tanne);
+  --shadow-hard-lg: 8px 8px 0 var(--farbe-tanne);
+  --shadow-soft: 0 12px 26px -14px rgb(0 0 0 / 0.5);
+
+  /* --- Abstände (Spacing-Skala) ---------------------------------------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -48,25 +81,35 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
+  /* fließende Abstände für große Abschnitte */
+  --space-section: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --space-section-sm: clamp(3rem, 2rem + 4vw, 5.5rem);
 
-  /* --- Radius --- */
+  /* --- Radius ---------------------------------------------------------- */
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 16px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
 
-  /* --- Layout --- */
-  --content-width: 72rem;   /* maximale Seitenbreite */
-  --prose-width: 42rem;     /* angenehme Zeilenlänge für Fließtext */
-  --gutter: clamp(1rem, 4vw, 2rem);
+  /* --- Layout ---------------------------------------------------------- */
+  --content-width: 77.5rem;  /* 1240 px */
+  --prose-width: 40rem;      /* ca. 70 Zeichen: angenehme Zeilenlänge */
+  --gutter: clamp(1.125rem, 4vw, 2.5rem);
+  --nav-height: 3.25rem;
 
-  /* --- Bewegung --- */
-  --duration-fast: 150ms;
-  --easing: ease-out;
+  /* --- Bewegung -------------------------------------------------------- */
+  --duration-fast: 200ms;
+  --duration-medium: 350ms;
+  --duration-slow: 700ms;
+  --easing: ease;
+  --easing-bounce: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Wer reduzierte Bewegung eingestellt hat, bekommt keine Animationen. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
+    --duration-medium: 0ms;
+    --duration-slow: 0ms;
   }
 }
